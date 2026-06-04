@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aile Umresi – Umrah voor Families</title>
+  <meta name="description" content="Aile Umresi – Nederlandstalige Umrah-begeleiding voor families met kinderen. Groepsreizen, checklist, du'a-kaarten en meer.">
+  <meta property="og:title" content="Aile Umresi – Umrah voor Families">
+  <meta property="og:description" content="Wij begeleiden gezinnen met kinderen tijdens de heilige Umrah. Met kennis, liefde en persoonlijke aandacht.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --groen: #3a7d5c;
+      --groen-mid: #4d9972;
+      --groen-donker: #0e1f17;
+      --goud: #c9a227;
+      --goud-licht: #e0b93a;
+      --lichtgroen: rgba(58,125,92,0.12);
+      --lichtgoud: rgba(201,162,39,0.1);
+      --wit: #ffffff;
+      --crème: #111111;
+      --donker: #0d0d0d;
+      --tekst: rgba(255,255,255,0.88);
+      --grijs: rgba(255,255,255,0.52);
+      --lichtgrijs: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 4px 24px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Poppins', sans-serif; color: var(--tekst); background:#0d0d0d; line-height:1.75; overflow-x:hidden; }
+    img { max-width:100%; display:block; }
+    a { text-decoration:none; color:inherit; }
+    ul { list-style:none; }
+
+    /* ─── SCROLL BAR ─── */
+    ::-webkit-scrollbar { width:4px; }
+    ::-webkit-scrollbar-track { background:#1a1a1a; }
+    ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.2); border-radius:2px; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top:0; left:0; right:0; z-index:1000;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.3s ease;
+    }
+    .nav-inner {
+      max-width:1140px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 24px; height:68px;
+    }
+    .nav-logo {
+      display:flex; align-items:center; gap:10px;
+    }
+    .nav-logo .logo-icon {
+      width:38px; height:38px;
+      background: var(--goud);
+      border-radius:8px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; color:#0d0d0d;
+    }
+    .nav-logo .logo-text { color:#fff; font-weight:700; font-size:1.05rem; line-height:1.1; }
+    .nav-logo .logo-text span { display:block; font-size:0.65rem; font-weight:400; color:rgba(255,255,255,0.45); letter-spacing:1.5px; text-transform:uppercase; }
+    .nav-links { display:flex; gap:2px; }
+    .nav-links a {
+      color:rgba(255,255,255,0.75);
+      padding:7px 12px; border-radius:50px;
+      font-size:0.87rem; font-weight:500;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background:rgba(255,255,255,0.08); color:#fff; }
+    .nav-cta {
+      background: rgba(255,255,255,0.1) !important;
+      color: #fff !important;
+      padding: 8px 20px !important;
+      border-radius: 50px !important;
+      border: 1px solid rgba(255,255,255,0.2) !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: rgba(255,255,255,0.18) !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px; }
+    .hamburger span { display:block; width:22px; height:2px; background:#fff; border-radius:2px; transition:all 0.3s; }
+    .mobile-menu {
+      display:none; background:#0d0d0d;
+      padding:16px 24px 20px;
+      border-top:1px solid rgba(255,255,255,0.07);
+    }
+    .mobile-menu a { display:block; color:rgba(255,255,255,0.75); padding:11px 0; font-size:0.92rem; font-weight:500; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .mobile-menu a:last-child { border:none; }
+    .mobile-menu.open { display:block; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height:100vh;
+      background: linear-gradient(rgba(0,0,0,0.62), rgba(0,0,0,0.72)),
+                  url('images/hero-bg.jpg') center/cover no-repeat fixed,
+                  radial-gradient(ellipse at 55% 38%, rgba(130,108,48,0.32) 0%, rgba(35,58,35,0.14) 42%, transparent 68%), #0d0d0d;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:120px 24px 80px;
+      position:relative; overflow:hidden;
+    }
+    .hero-pattern { display:none; }
+    .hero-arabic {
+      font-family:'Amiri', serif; font-size:1.9rem;
+      color:var(--goud); margin-bottom:22px; opacity:0.75;
+      position:relative; z-index:1;
+    }
+    .hero-label {
+      font-size:0.68rem; letter-spacing:3.5px; text-transform:uppercase;
+      color:rgba(255,255,255,0.38); margin-bottom:22px;
+      position:relative; z-index:1;
+    }
+    .hero h1 {
+      font-size:clamp(2.8rem, 6.5vw, 4.2rem);
+      font-weight:900; color:#fff; line-height:1.1;
+      margin-bottom:14px; position:relative; z-index:1;
+    }
+    .hero h1 em {
+      display:block; color:#fff; font-style:italic;
+      font-weight:300; font-family:'Amiri', serif;
+      font-size:1.15em; line-height:1.0;
+    }
+    .hero-sub {
+      font-size:clamp(1rem, 2vw, 1.15rem); color:rgba(255,255,255,0.62);
+      max-width:520px; margin:0 auto 44px;
+      position:relative; z-index:1; font-weight:400; line-height:1.8;
+    }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; position:relative; z-index:1; }
+    .btn-primary {
+      background: rgba(255,255,255,0.09);
+      color:#fff; font-weight:600; font-size:0.93rem;
+      padding:15px 36px; border-radius:50px;
+      border:1px solid rgba(255,255,255,0.22); cursor:pointer;
+      transition:all 0.25s; display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      min-width:190px;
+    }
+    .btn-primary:hover { background:rgba(255,255,255,0.17); border-color:rgba(255,255,255,0.4); }
+    .btn-outline {
+      background:transparent; color:rgba(255,255,255,0.75);
+      border:1px solid rgba(255,255,255,0.18); font-weight:600; font-size:0.93rem;
+      padding:15px 36px; border-radius:50px; cursor:pointer;
+      transition:all 0.25s; display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      min-width:190px;
+    }
+    .btn-outline:hover { border-color:rgba(255,255,255,0.45); color:#fff; }
+    .hero-stats {
+      display:flex; gap:48px; flex-wrap:wrap; justify-content:center;
+      margin-top:64px; position:relative; z-index:1;
+      padding-top:36px; border-top:1px solid rgba(255,255,255,0.1);
+    }
+    .stat { text-align:center; }
+    .stat-num { font-size:1.9rem; font-weight:800; color:#fff; display:block; }
+    .stat-label { font-size:0.72rem; color:rgba(255,255,255,0.42); text-transform:uppercase; letter-spacing:1.2px; }
+    .scroll-hint {
+      position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+      color:rgba(255,255,255,0.3); font-size:0.72rem; text-align:center;
+      animation: bounce 2s infinite; z-index:1; letter-spacing:2px; text-transform:uppercase;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ─── SECTION BASES ─── */
+    section { padding:88px 24px; }
+    .container { max-width:1100px; margin:0 auto; }
+    .section-badge {
+      display:inline-block;
+      background:rgba(201,162,39,0.12); color:var(--goud);
+      font-size:0.68rem; letter-spacing:2px; text-transform:uppercase;
+      padding:4px 14px; border-radius:20px; margin-bottom:14px;
+      font-weight:600; border:1px solid rgba(201,162,39,0.2);
+    }
+    .section-title { margin-bottom:56px; }
+    .section-title h2 { font-size:clamp(1.7rem, 3.5vw, 2.3rem); color:#fff; margin-bottom:10px; font-weight:800; }
+    .section-title h2 em { color:var(--goud); font-style:italic; font-family:'Amiri',serif; }
+    .section-title p { color:rgba(255,255,255,0.55); font-size:1rem; max-width:560px; }
+    .section-title.center { text-align:center; }
+    .section-title.center p { margin:0 auto; }
+    .divider { width:40px; height:2px; background:var(--goud); border-radius:2px; margin:12px 0; opacity:0.5; }
+    .divider.center { margin:12px auto; }
+
+    /* ─── WAT IS UMRAH ─── */
+    #wat-is-umrah { background:#111111; }
+    .uitleg-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .uitleg-tekst h3 { font-size:1.2rem; color:#fff; margin-bottom:14px; font-weight:700; }
+    .uitleg-tekst p { color:rgba(255,255,255,0.6); margin-bottom:18px; font-size:0.95rem; }
+    .uitleg-highlight {
+      background:rgba(201,162,39,0.08); border-left:3px solid var(--goud);
+      padding:18px 22px; border-radius:0 8px 8px 0;
+      font-style:italic; color:rgba(255,255,255,0.8); margin:24px 0;
+    }
+    .info-kaarten { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .info-kaart {
+      background:rgba(255,255,255,0.04); border-radius:var(--radius); padding:22px;
+      text-align:center; border:1px solid rgba(255,255,255,0.09);
+      transition:border-color 0.2s;
+    }
+    .info-kaart:hover { border-color:rgba(201,162,39,0.4); }
+    .info-kaart .icoon { font-size:1.6rem; margin-bottom:10px; }
+    .info-kaart h4 { font-size:0.9rem; color:#fff; margin-bottom:6px; font-weight:600; }
+    .info-kaart p { font-size:0.83rem; color:rgba(255,255,255,0.55); }
+
+    /* ─── WAAROM MET ONS ─── */
+    #waarom { background:#0d0d0d; }
+    .voordelen-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .voordeel-kaart {
+      background:rgba(255,255,255,0.04); border-radius:var(--radius);
+      padding:28px 22px; text-align:center;
+      transition:all 0.2s; cursor:default;
+      border:1px solid rgba(255,255,255,0.09);
+    }
+    .voordeel-kaart:hover { border-color:rgba(201,162,39,0.4); box-shadow:var(--shadow-lg); transform:translateY(-3px); }
+    .voordeel-icoon {
+      width:52px; height:52px;
+      background:rgba(201,162,39,0.12);
+      border-radius:10px; display:flex; align-items:center; justify-content:center;
+      margin:0 auto 16px; font-size:1.3rem; color:var(--goud);
+    }
+    .voordeel-kaart h3 { font-size:0.97rem; color:#fff; margin-bottom:10px; font-weight:700; }
+    .voordeel-kaart p { font-size:0.85rem; color:rgba(255,255,255,0.55); }
+
+    /* ─── STAPPEN VAN DE UMRAH ─── */
+    #stappen { background:#111111; }
+    .tijdlijn { position:relative; max-width:720px; margin:0 auto; }
+    .tijdlijn::before {
+      content:''; position:absolute; left:28px; top:0; bottom:0;
+      width:1px; background:rgba(255,255,255,0.1);
+    }
+    .stap {
+      display:flex; gap:24px; margin-bottom:32px; position:relative;
+    }
+    .stap-nummer {
+      flex-shrink:0; width:56px; height:56px; border-radius:50%;
+      background:#0d0d0d; border:1px solid rgba(255,255,255,0.15);
+      color:var(--goud);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; font-weight:800; z-index:1;
+    }
+    .stap-inhoud {
+      background:rgba(255,255,255,0.04); border-radius:var(--radius); padding:22px 26px;
+      flex:1; border:1px solid rgba(255,255,255,0.09);
+    }
+    .stap-inhoud .stap-arabic {
+      font-family:'Amiri',serif; font-size:1.1rem; color:var(--goud); float:right; opacity:0.7;
+    }
+    .stap-inhoud h3 { font-size:1rem; color:#fff; margin-bottom:8px; font-weight:700; }
+    .stap-inhoud p { font-size:0.88rem; color:rgba(255,255,255,0.58); }
+    .stap-tip {
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(201,162,39,0.12); color:var(--goud);
+      font-size:0.75rem; font-weight:600; padding:5px 12px;
+      border-radius:20px; margin-top:12px;
+    }
+
+    /* ─── CHECKLIST ─── */
+    #checklist { background:#0d0d0d; }
+    .checklist-voortgang-balk {
+      background:rgba(255,255,255,0.04); border-radius:var(--radius);
+      padding:22px 26px; margin-bottom:32px;
+      display:flex; align-items:center; gap:24px;
+      border:1px solid rgba(255,255,255,0.09);
+    }
+    .voortgang-info { flex:1; }
+    .voortgang-info h3 { font-size:0.95rem; color:#fff; margin-bottom:8px; font-weight:600; }
+    .voortgang-balk-outer { height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden; }
+    .voortgang-balk-inner {
+      height:100%; background:var(--goud);
+      border-radius:3px; transition:width 0.5s ease;
+    }
+    .voortgang-getal { font-size:1.8rem; font-weight:800; color:#fff; white-space:nowrap; }
+    .voortgang-getal span { font-size:0.78rem; color:rgba(255,255,255,0.45); font-weight:400; }
+
+    .checklist-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .tab-btn {
+      padding:8px 16px; border-radius:50px; cursor:pointer;
+      font-size:0.83rem; font-weight:600; border:1px solid rgba(255,255,255,0.15);
+      background:transparent; color:rgba(255,255,255,0.6); transition:all 0.2s;
+    }
+    .tab-btn.actief, .tab-btn:hover { background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3); }
+
+    .checklist-categorie { display:none; }
+    .checklist-categorie.actief { display:block; }
+    .checklist-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:10px; }
+    .checklist-item {
+      display:flex; align-items:flex-start; gap:12px;
+      padding:13px 16px; border-radius:8px;
+      background:rgba(255,255,255,0.04); border:1px solid transparent;
+      cursor:pointer; transition:all 0.2s; user-select:none;
+    }
+    .checklist-item:hover { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.12); }
+    .checklist-item.aangevinkt { background:rgba(58,125,92,0.15); border-color:rgba(58,125,92,0.4); }
+    .checklist-item .vinkje {
+      width:20px; height:20px; border-radius:5px;
+      border:1px solid rgba(255,255,255,0.25); flex-shrink:0; margin-top:2px;
+      display:flex; align-items:center; justify-content:center;
+      transition:all 0.2s; background:transparent;
+    }
+    .checklist-item.aangevinkt .vinkje { background:var(--groen-mid); border-color:var(--groen-mid); color:#fff; }
+    .checklist-item .item-label { font-size:0.88rem; color:rgba(255,255,255,0.82); }
+    .checklist-item.aangevinkt .item-label { text-decoration:line-through; color:rgba(255,255,255,0.35); }
+    .checklist-knop-reset {
+      margin-top:20px; padding:9px 22px; border-radius:50px;
+      background:transparent; border:1px solid rgba(255,255,255,0.15);
+      font-size:0.83rem; color:rgba(255,255,255,0.45); cursor:pointer;
+      font-weight:600; transition:all 0.2s;
+    }
+    .checklist-knop-reset:hover { border-color:rgba(255,255,255,0.35); color:rgba(255,255,255,0.75); }
+    .checklist-notitie {
+      grid-column: 1 / -1;
+      background: rgba(201,162,39,0.09); border-left: 3px solid var(--goud);
+      border-radius: 0 8px 8px 0; padding: 12px 16px;
+      font-size: 0.83rem; color: rgba(255,255,255,0.78);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .checklist-notitie i { color: var(--goud); margin-top: 2px; flex-shrink: 0; }
+    .checklist-notitie strong { color: #fff; }
+
+    /* ─── TIPS FAMILIES ─── */
+    #families { background:#111111; }
+    .families-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .familie-kaart {
+      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09);
+      border-radius:var(--radius); padding:26px;
+      transition:all 0.2s;
+    }
+    .familie-kaart:hover { border-color:rgba(201,162,39,0.4); transform:translateY(-2px); }
+    .familie-icoon { font-size:1.8rem; margin-bottom:14px; }
+    .familie-kaart h3 { font-size:0.97rem; color:#fff; margin-bottom:10px; font-weight:700; }
+    .familie-kaart p { font-size:0.86rem; color:rgba(255,255,255,0.58); }
+    .familie-kaart ul { padding-left:0; margin-top:10px; }
+    .familie-kaart ul li {
+      font-size:0.84rem; color:rgba(255,255,255,0.55);
+      padding:4px 0; display:flex; align-items:center; gap:8px;
+    }
+    .familie-kaart ul li::before { content:'✓'; color:var(--goud); font-weight:700; flex-shrink:0; }
+
+    /* ─── FAQ ─── */
+    #faq { background:#0d0d0d; }
+    .faq-lijst { max-width:720px; margin:0 auto; }
+    .faq-item { border-bottom:1px solid rgba(255,255,255,0.09); }
+    .faq-vraag {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 0; cursor:pointer;
+      font-weight:600; color:rgba(255,255,255,0.85); font-size:0.97rem;
+      gap:16px;
+    }
+    .faq-vraag:hover { color:#fff; }
+    .faq-icoontje {
+      width:26px; height:26px; border-radius:50%;
+      background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.6);
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0; font-size:0.75rem; transition:all 0.3s;
+    }
+    .faq-item.open .faq-icoontje { background:var(--goud); color:#0d0d0d; transform:rotate(45deg); }
+    .faq-antwoord { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+    .faq-antwoord p { padding:0 0 18px; color:rgba(255,255,255,0.55); line-height:1.8; font-size:0.93rem; }
+    .faq-item.open .faq-antwoord { max-height:400px; }
+
+    /* ─── CONTACT ─── */
+    #contact { background:#111111; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+    .contact-info h3 { font-size:1.25rem; color:#fff; margin-bottom:16px; font-weight:700; }
+    .contact-info p { color:rgba(255,255,255,0.55); margin-bottom:28px; font-size:0.93rem; }
+    .contact-kanalen { display:flex; flex-direction:column; gap:14px; }
+    .contact-kanaal {
+      display:flex; align-items:center; gap:16px;
+      background:rgba(255,255,255,0.05); border-radius:10px; padding:15px 18px;
+      text-decoration:none; transition:all 0.2s; border:1px solid rgba(255,255,255,0.09);
+    }
+    .contact-kanaal:hover { border-color:rgba(201,162,39,0.4); background:rgba(255,255,255,0.08); }
+    .kanaal-icoon {
+      width:42px; height:42px; border-radius:8px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; color:#fff;
+    }
+    .kanaal-icoon.wa { background:#25d366; }
+    .kanaal-icoon.mail { background:rgba(58,125,92,0.6); }
+    .kanaal-icoon.tel { background:rgba(255,255,255,0.1); }
+    .kanaal-tekst .label { font-size:0.72rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:1px; }
+    .kanaal-tekst .waarde { font-weight:600; color:#fff; font-size:0.9rem; }
+
+    .contact-form { background:rgba(255,255,255,0.04); border-radius:var(--radius); padding:32px; border:1px solid rgba(255,255,255,0.09); }
+    .contact-form h3 { font-size:1.05rem; color:#fff; margin-bottom:22px; font-weight:700; }
+    .form-groep { margin-bottom:16px; }
+    .form-groep label { display:block; font-size:0.8rem; font-weight:600; color:rgba(255,255,255,0.65); margin-bottom:6px; }
+    .form-groep input, .form-groep select, .form-groep textarea {
+      width:100%; padding:11px 14px; border-radius:8px;
+      border:1px solid rgba(255,255,255,0.12); font-size:0.88rem;
+      font-family:'Poppins',sans-serif; color:#fff;
+      transition:border-color 0.2s; background:rgba(255,255,255,0.06);
+    }
+    .form-groep input::placeholder { color:rgba(255,255,255,0.28); }
+    .form-groep textarea::placeholder { color:rgba(255,255,255,0.28); }
+    .form-groep input:focus, .form-groep select:focus, .form-groep textarea:focus {
+      outline:none; border-color:rgba(201,162,39,0.5); background:rgba(255,255,255,0.09);
+    }
+    .form-groep select { color:rgba(255,255,255,0.65); }
+    .form-groep select option { background:#1a1a1a; color:#fff; }
+    .form-groep textarea { resize:vertical; min-height:110px; }
+    .form-rij { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .form-verzenden {
+      width:100%; padding:13px; border-radius:50px;
+      background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2);
+      color:#fff; font-size:0.95rem; font-weight:700;
+      cursor:pointer; transition:all 0.2s;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .form-verzenden:hover { background:rgba(255,255,255,0.18); border-color:rgba(255,255,255,0.4); }
+    .form-succes {
+      display:none; text-align:center; padding:24px;
+      color:var(--goud); font-weight:600;
+    }
+    .form-succes i { font-size:2.5rem; display:block; margin-bottom:10px; }
+
+    /* ─── WHATSAPP FLOATER ─── */
+    .wa-floater {
+      position:fixed; bottom:24px; right:24px; z-index:999;
+      width:52px; height:52px; border-radius:50%;
+      background:#25d366; color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; box-shadow:0 2px 16px rgba(37,211,102,0.35);
+      transition:all 0.2s; cursor:pointer;
+    }
+    .wa-floater:hover { transform:scale(1.08); }
+    .wa-tooltip {
+      position:fixed; bottom:32px; right:88px; z-index:999;
+      background:var(--donker); color:#fff;
+      padding:7px 14px; border-radius:7px;
+      font-size:0.8rem; font-weight:600; white-space:nowrap;
+      opacity:0; pointer-events:none; transition:opacity 0.3s;
+    }
+    .wa-floater:hover + .wa-tooltip { opacity:1; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background:var(--donker); color:rgba(255,255,255,0.7);
+      padding:56px 24px 32px;
+    }
+    .footer-inner { max-width:1100px; margin:0 auto; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+    .footer-merk .logo-tekst { color:#fff; font-weight:700; font-size:1.1rem; margin-bottom:6px; }
+    .footer-merk .logo-sub { color:rgba(255,255,255,0.4); font-size:0.7rem; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px; }
+    .footer-merk p { font-size:0.85rem; line-height:1.8; max-width:270px; }
+    .footer-merk .arabic-footer { font-family:'Amiri',serif; font-size:1.4rem; color:rgba(255,255,255,0.3); margin-top:14px; }
+    .footer-kolom h4 { color:#fff; font-size:0.9rem; margin-bottom:16px; font-weight:700; }
+    .footer-kolom a { display:block; color:rgba(255,255,255,0.5); font-size:0.85rem; margin-bottom:10px; transition:color 0.2s; }
+    .footer-kolom a:hover { color:#fff; }
+    .footer-lijn { border:none; border-top:1px solid rgba(255,255,255,0.08); margin-bottom:20px; }
+    .footer-bodem { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.8rem; }
+    .footer-bodem .copy { color:rgba(255,255,255,0.35); }
+    .footer-bodem .made { color:rgba(255,255,255,0.3); }
+
+    /* ─── RESPONSIEF ─── */
+    @media (max-width:900px) {
+      .voordelen-grid { grid-template-columns:1fr 1fr; }
+      .families-grid { grid-template-columns:1fr 1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:720px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .uitleg-grid { grid-template-columns:1fr; }
+      .info-kaarten { grid-template-columns:1fr 1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+      .form-rij { grid-template-columns:1fr; }
+    }
+    @media (max-width:560px) {
+      .voordelen-grid { grid-template-columns:1fr; }
+      .families-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .info-kaarten { grid-template-columns:1fr; }
+      .hero-stats { gap:24px; }
+      .checklist-grid { grid-template-columns:1fr; }
+    }
+
+    /* ─── LOGIN MUUR (CHECKLIST) ─── */
+    .checklist-slot { position: relative; }
+    .login-muur {
+      position: absolute; inset: 0; z-index: 10;
+      background: linear-gradient(180deg, rgba(13,13,13,0) 0%, rgba(13,13,13,0.97) 18%, #0d0d0d 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: 40px 20px 60px;
+      border-radius: var(--radius);
+    }
+    .login-muur.verborgen { display: none; }
+    .login-box {
+      background: rgba(255,255,255,0.06); border-radius: 16px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.4);
+      padding: 36px; max-width: 460px; width: 100%;
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center; backdrop-filter: blur(12px);
+    }
+    .login-box .slot-icoon { font-size: 2rem; margin-bottom: 12px; }
+    .login-box h3 { font-size: 1.15rem; color: #fff; margin-bottom: 8px; }
+    .login-box > p { font-size: 0.88rem; color: var(--grijs); margin-bottom: 24px; }
+
+    .login-tabs { display: flex; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 4px; margin-bottom: 22px; }
+    .login-tab {
+      flex: 1; padding: 8px; border-radius: 6px; border: none;
+      background: transparent; cursor: pointer; font-size: 0.85rem;
+      font-weight: 600; color: var(--grijs); transition: all 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .login-tab.actief { background: rgba(255,255,255,0.1); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+
+    .login-paneel { display: none; }
+    .login-paneel.actief { display: block; }
+    .login-veld { margin-bottom: 13px; text-align: left; }
+    .login-veld label { display: block; font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.65); margin-bottom: 5px; }
+    .login-veld input, .login-veld select {
+      width: 100%; padding: 11px 13px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15); font-size: 0.88rem;
+      font-family: 'Poppins', sans-serif; color: #fff;
+      background: rgba(255,255,255,0.07);
+      transition: border-color 0.2s;
+    }
+    .login-veld input::placeholder { color: rgba(255,255,255,0.3); }
+    .login-veld input:focus, .login-veld select:focus { outline: none; border-color: rgba(201,162,39,0.5); }
+    .login-veld select option { background: #1a1a1a; color: #fff; }
+    .login-knop {
+      width: 100%; padding: 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.22); cursor: pointer;
+      background: rgba(255,255,255,0.1); color: #fff; font-size: 0.93rem; font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s; margin-top: 4px;
+    }
+    .login-knop:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.4); }
+    .login-fout { color: #ff8080; font-size: 0.8rem; margin-top: 10px; display: none; }
+    .login-wissel { margin-top: 14px; font-size: 0.82rem; color: var(--grijs); }
+    .login-wissel span { color: var(--goud); cursor: pointer; font-weight: 600; text-decoration: underline; }
+
+    /* Navbar gebruiker */
+    .nav-gebruiker {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--tekst); font-size: 0.85rem;
+    }
+    .nav-gebruiker .avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--groen);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; color: #fff;
+    }
+    .nav-uitloggen {
+      font-size: 0.77rem; color: var(--grijs);
+      cursor: pointer; text-decoration: underline;
+      background: none; border: none; font-family: 'Poppins', sans-serif;
+      transition: color 0.2s;
+    }
+    .nav-uitloggen:hover { color: #fff; }
+
+    /* ─── AANMELDEN SECTIE ─── */
+    #aanmelden { background: var(--groen-donker); padding: 0; }
+    .aanmeld-banner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; gap: 50px;
+      padding: 64px 24px;
+    }
+    .aanmeld-tekst { flex: 1; }
+    .aanmeld-tekst .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
+      font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 14px; border-radius: 20px; margin-bottom: 14px;
+    }
+    .aanmeld-tekst h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); color: #fff; margin-bottom: 10px; }
+    .aanmeld-tekst p { color: rgba(255,255,255,0.65); font-size: 0.92rem; max-width: 400px; }
+    .aanmeld-tekst .aanmeld-voordelen { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .aanmeld-tekst .aanmeld-voordelen span {
+      font-size: 0.85rem; color: rgba(255,255,255,0.7);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .aanmeld-tekst .aanmeld-voordelen span i { color: rgba(255,255,255,0.55); }
+
+    .aanmeld-formulier {
+      flex: 1; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 32px;
+    }
+    .aanmeld-formulier h3 { color: #fff; font-size: 1rem; margin-bottom: 20px; font-weight: 700; }
+    .aanmeld-veld { margin-bottom: 13px; }
+    .aanmeld-veld label { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-bottom: 6px; font-weight: 600; }
+    .aanmeld-veld input, .aanmeld-veld select {
+      width: 100%; padding: 11px 14px;
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 0.88rem;
+      font-family: 'Poppins', sans-serif; transition: border-color 0.2s;
+    }
+    .aanmeld-veld input::placeholder { color: rgba(255,255,255,0.3); }
+    .aanmeld-veld input:focus, .aanmeld-veld select:focus { outline: none; border-color: rgba(255,255,255,0.4); }
+    .aanmeld-veld select { color: rgba(255,255,255,0.7); }
+    .aanmeld-veld select option { background: var(--groen-donker); color: #fff; }
+    .aanmeld-knop {
+      width: 100%; padding: 13px; border-radius: 8px; border: none; cursor: pointer;
+      background: #fff; color: var(--groen-donker); font-weight: 700; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s; margin-top: 6px;
+    }
+    .aanmeld-knop:hover { background: rgba(255,255,255,0.92); }
+    .aanmeld-knop:disabled { opacity: 0.6; cursor: not-allowed; }
+    .aanmeld-privacy { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 10px; text-align: center; }
+    .aanmeld-succes { display: none; text-align: center; padding: 24px 0; }
+    .aanmeld-succes .succes-icoon { font-size: 2.5rem; margin-bottom: 12px; }
+    .aanmeld-succes h4 { color: #fff; font-size: 1rem; margin-bottom: 8px; }
+    .aanmeld-succes p { color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+    .aanmeld-fout { color: #ff8080; font-size: 0.82rem; margin-top: 10px; text-align: center; display: none; }
+
+    .aanmeld-teller {
+      text-align: center; padding: 14px 24px;
+      background: rgba(0,0,0,0.15);
+      font-size: 0.83rem; color: rgba(255,255,255,0.45);
+    }
+    .aanmeld-teller strong { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 720px) {
+      .aanmeld-banner { flex-direction: column; padding: 40px 20px; }
+      .aanmeld-tekst p { max-width: 100%; }
+      .aanmeld-formulier { width: 100%; }
+    }
+
+    /* ─── ANIMATIES ─── */
+    .fade-in { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.zichtbaar { opacity:1; transform:translateY(0); }
+
+    /* ─── OVER BUNYAMIN ─── */
+    #over-bunyamin { background:#111111; }
+    .bunyamin-grid { display:grid; grid-template-columns:1fr 2fr; gap:64px; align-items:center; }
+    .bunyamin-foto { display:flex; flex-direction:column; align-items:center; gap:16px; }
+    .bunyamin-avatar {
+      width:180px; height:180px; border-radius:50%;
+      background:rgba(58,125,92,0.3);
+      border:3px solid rgba(201,162,39,0.5);
+      display:flex; align-items:center; justify-content:center;
+      font-size:2.8rem; color:rgba(255,255,255,0.8);
+      font-weight:900; box-shadow:0 8px 32px rgba(0,0,0,0.4);
+      overflow:hidden;
+    }
+    .bunyamin-avatar img {
+      width:100%; height:100%; object-fit:cover; object-position:top;
+      border-radius:50%;
+    }
+    .bunyamin-naam { font-weight:700; font-size:1rem; color:#fff; text-align:center; }
+    .bunyamin-functie { font-size:0.82rem; color:var(--grijs); text-align:center; }
+    .bunyamin-tekst p { color:var(--grijs); margin-bottom:16px; font-size:0.93rem; }
+    .bunyamin-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:24px 0; }
+    .bstat {
+      background:rgba(255,255,255,0.04); border-radius:10px; padding:16px; text-align:center;
+      border:1px solid rgba(255,255,255,0.09);
+    }
+    .bstat .bstat-num { font-size:1.7rem; font-weight:800; color:var(--goud); display:block; }
+    .bstat .bstat-label { font-size:0.72rem; color:var(--grijs); text-transform:uppercase; letter-spacing:1px; }
+    .btn-islamiccoach {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(255,255,255,0.09); color:#fff;
+      padding:12px 28px; border-radius:50px; font-weight:600;
+      font-size:0.88rem; transition:all 0.2s; border:1px solid rgba(255,255,255,0.2);
+    }
+    .btn-islamiccoach:hover { background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.4); }
+    @media (max-width:720px) {
+      .bunyamin-grid { grid-template-columns:1fr; }
+      .bunyamin-stats { grid-template-columns:1fr 1fr; }
+    }
+
+    /* ─── ERVARINGEN ─── */
+    #ervaringen { background:#0d0d0d; }
+    .ervaringen-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .ervaring-kaart {
+      background:rgba(255,255,255,0.04); border-radius:var(--radius); padding:28px;
+      position:relative; border:1px solid rgba(255,255,255,0.09);
+      transition:transform 0.2s;
+    }
+    .ervaring-kaart:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:rgba(201,162,39,0.35); }
+    .ervaring-quote-icon {
+      font-size:2.5rem; color:rgba(255,255,255,0.12); line-height:1;
+      margin-bottom:12px;
+    }
+    .ervaring-tekst { font-size:0.91rem; color:var(--grijs); line-height:1.8; font-style:italic; margin-bottom:18px; }
+    .ervaring-sterren { color:var(--goud); font-size:0.9rem; margin-bottom:10px; }
+    .ervaring-naam { font-weight:700; color:#fff; font-size:0.88rem; }
+    .ervaring-locatie { font-size:0.75rem; color:var(--grijs); }
+    @media (max-width:900px) { .ervaringen-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:560px) { .ervaringen-grid { grid-template-columns:1fr; } }
+
+    /* ─── ÇOCUK YORUMLAR ─── */
+    .cocuk-yorumlar { margin-top:56px; }
+    .cocuk-baslik { text-align:center; margin-bottom:28px; }
+    .cocuk-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:16px; }
+    .cocuk-kaart {
+      background:rgba(201,162,39,0.07); border-radius:12px; padding:22px 18px;
+      border:1px solid rgba(201,162,39,0.2); text-align:center;
+      transition:border-color 0.2s;
+    }
+    .cocuk-kaart:hover { border-color:rgba(201,162,39,0.5); }
+    .cocuk-kaart p { font-size:0.88rem; color:rgba(255,255,255,0.82); line-height:1.7; margin-bottom:12px; font-style:italic; }
+    .cocuk-kaart span { font-size:0.78rem; color:var(--goud); font-weight:700; }
+    @media (max-width:900px) { .cocuk-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:560px) { .cocuk-grid { grid-template-columns:1fr; } }
+
+    /* ─── PAKKETTEN ─── */
+    #pakketten { background:#111111; }
+    .pakketten-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .pakket-kaart {
+      border-radius:var(--radius); padding:32px 26px; text-align:center;
+      border:1px solid rgba(255,255,255,0.09); position:relative;
+      transition:all 0.2s; background:rgba(255,255,255,0.04);
+    }
+    .pakket-kaart:hover { border-color:rgba(201,162,39,0.4); transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+    .pakket-kaart.aanbevolen {
+      border-color:rgba(201,162,39,0.55);
+      background:rgba(201,162,39,0.08); color:#fff;
+    }
+    .pakket-kaart.aanbevolen h3 { color:#fff; }
+    .pakket-kaart.aanbevolen p { color:rgba(255,255,255,0.65); }
+    .pakket-badge-aanbevolen {
+      position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+      background:var(--goud); color:#0d0d0d;
+      font-size:0.68rem; font-weight:700;
+      padding:4px 16px; border-radius:20px; letter-spacing:1px; text-transform:uppercase;
+    }
+    .pakket-icoon { font-size:2rem; margin-bottom:14px; }
+    .pakket-kaart h3 { font-size:1.1rem; color:#fff; margin-bottom:8px; font-weight:700; }
+    .pakket-prijs {
+      font-size:1.5rem; font-weight:900; color:var(--goud);
+      margin:14px 0; display:block;
+    }
+    .pakket-kaart.aanbevolen .pakket-prijs { color:var(--goud); }
+    .pakket-lijst { list-style:none; margin:16px 0 22px; text-align:left; }
+    .pakket-lijst li {
+      font-size:0.86rem; color:var(--grijs); padding:5px 0;
+      display:flex; align-items:center; gap:8px;
+    }
+    .pakket-kaart.aanbevolen .pakket-lijst li { color:rgba(255,255,255,0.7); }
+    .pakket-lijst li::before { content:'✓'; color:var(--goud); font-weight:700; flex-shrink:0; }
+    .pakket-kaart.aanbevolen .pakket-lijst li::before { color:var(--goud); }
+    .pakket-cta {
+      width:100%; padding:11px; border-radius:50px; font-weight:700;
+      font-size:0.88rem; cursor:pointer; transition:all 0.2s;
+      border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.07);
+      color:rgba(255,255,255,0.8); font-family:'Poppins',sans-serif;
+    }
+    .pakket-kaart.aanbevolen .pakket-cta { background:var(--goud); color:#0d0d0d; border-color:var(--goud); }
+    .pakket-cta:hover { background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.35); color:#fff; }
+    .pakket-kaart.aanbevolen .pakket-cta:hover { opacity:0.88; }
+    @media (max-width:900px) { .pakketten-grid { grid-template-columns:1fr; max-width:420px; margin:0 auto; } }
+
+    /* ─── LEDEN-CONTENT ─── */
+    #leden-content { background:#111111; }
+    .leden-login-wall { max-width:480px; margin:0 auto; text-align:center; }
+    .leden-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; justify-content:center; }
+    .leden-tab-btn {
+      padding:9px 20px; border-radius:50px; cursor:pointer;
+      font-size:0.85rem; font-weight:600; border:1px solid rgba(255,255,255,0.15);
+      background:rgba(255,255,255,0.05); color:var(--grijs); transition:all 0.2s;
+    }
+    .leden-tab-btn.actief, .leden-tab-btn:hover {
+      background:rgba(201,162,39,0.15); color:var(--goud);
+      border-color:rgba(201,162,39,0.35);
+    }
+    .leden-paneel { display:none; }
+    .leden-paneel.actief { display:block; }
+
+    /* Du'a kaarten */
+    .dua-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:18px; }
+    .dua-kaart {
+      background:rgba(255,255,255,0.04); border-radius:var(--radius); padding:22px;
+      border:1px solid rgba(255,255,255,0.09);
+    }
+    .dua-kaart .dua-titel { font-size:0.78rem; font-weight:700; color:var(--goud); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+    .dua-kaart .dua-arabisch {
+      font-family:'Amiri',serif; font-size:1.4rem; color:#fff;
+      text-align:right; direction:rtl; line-height:2;
+      border-bottom:1px solid rgba(255,255,255,0.09); padding-bottom:12px; margin-bottom:12px;
+    }
+    .dua-kaart .dua-transliteratie { font-size:0.83rem; color:var(--grijs); font-style:italic; margin-bottom:8px; }
+    .dua-kaart .dua-vertaling { font-size:0.85rem; color:var(--tekst); }
+
+    /* Reisschema */
+    .schema-dag { display:flex; gap:20px; margin-bottom:18px; align-items:flex-start; }
+    .schema-dag-num {
+      flex-shrink:0; width:48px; height:48px; border-radius:50%;
+      background:rgba(201,162,39,0.2); color:var(--goud);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:0.95rem;
+      border:1px solid rgba(201,162,39,0.35);
+    }
+    .schema-dag-inhoud {
+      background:rgba(255,255,255,0.04); border-radius:10px; padding:16px 20px;
+      flex:1; border:1px solid rgba(255,255,255,0.09);
+    }
+    .schema-dag-inhoud h4 { font-size:0.93rem; color:#fff; margin-bottom:6px; font-weight:700; }
+    .schema-dag-inhoud p { font-size:0.85rem; color:var(--grijs); }
+
+    /* Kleurplaten galerij */
+    .kleurplaat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .kleurplaat-item { background:rgba(255,255,255,0.04); border-radius:var(--radius); overflow:hidden; border:1px solid rgba(255,255,255,0.09); }
+    .kleurplaat-item img { width:100%; height:180px; object-fit:cover; display:block; }
+    .kleurplaat-download {
+      display:flex; align-items:center; justify-content:center; gap:6px;
+      padding:10px; font-size:0.81rem; font-weight:600;
+      color:var(--goud); text-decoration:none;
+      border-top:1px solid rgba(255,255,255,0.09); background:transparent;
+      transition:background 0.2s;
+    }
+    .kleurplaat-download:hover { background:rgba(201,162,39,0.1); }
+
+    /* Welkomstbericht */
+    .welkomst-kaart {
+      background:var(--donker);
+      border-radius:14px; padding:40px; color:#fff; text-align:center;
+      max-width:680px; margin:0 auto;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .welkomst-kaart h3 { font-size:1.3rem; color:#fff; margin-bottom:14px; }
+    .welkomst-kaart p { color:rgba(255,255,255,0.75); font-size:0.93rem; line-height:1.8; margin-bottom:18px; }
+    .welkomst-video-wrapper {
+      background:rgba(255,255,255,0.05); border-radius:10px; padding:28px 20px;
+      margin-top:20px; border:1px solid rgba(255,255,255,0.1);
+      font-size:0.88rem; color:rgba(255,255,255,0.4);
+    }
+    .welkomst-video-wrapper i { font-size:1.8rem; color:rgba(255,255,255,0.35); display:block; margin-bottom:10px; }
+
+    @media (max-width:720px) { .kleurplaat-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) {
+      .kleurplaat-grid { grid-template-columns:1fr 1fr; }
+      .dua-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ████████ NAVBAR ████████ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="logo-icon">🕋</div>
+      <div class="logo-text">
+        Umrah with Kids
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#wat-is-umrah">Wat is Umrah?</a>
+      <a href="#stappen">Stappen</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#families">Families</a>
+      <a href="#faq">FAQ</a>
+      <a href="#reizen" style="color:var(--goud)!important; font-weight:600"><i class="fas fa-calendar-alt" style="margin-right:4px"></i>Reisdata</a>
+      <a href="#aanmelden" style="color:var(--groen)!important; font-weight:600"><i class="fas fa-envelope" style="margin-right:4px"></i>Aanmelden</a>
+      <a href="https://www.islamiccoach.nl" target="_blank" style="color:var(--grijs)!important; font-size:0.82rem"><i class="fas fa-external-link-alt" style="margin-right:4px"></i>IslamicCoach.nl</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+    <div id="navGebruiker" class="nav-gebruiker" style="display:none">
+      <div class="avatar" id="navAvatar"></div>
+      <span id="navNaam"></span>
+      <button class="nav-uitloggen" onclick="uitloggen()">Uitloggen</button>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#wat-is-umrah" onclick="toggleMenu()">Wat is Umrah?</a>
+    <a href="#over-bunyamin" onclick="toggleMenu()">Over Bunyamin</a>
+    <a href="#stappen" onclick="toggleMenu()">Stappen van de Umrah</a>
+    <a href="#checklist" onclick="toggleMenu()">Checklist</a>
+    <a href="#leden-content" onclick="toggleMenu()">Leden-inhoud</a>
+    <a href="#families" onclick="toggleMenu()">Tips voor Families</a>
+    <a href="#ervaringen" onclick="toggleMenu()">Ervaringen</a>
+    <a href="#aanmelden" onclick="toggleMenu()">Aanmelden</a>
+    <a href="#faq" onclick="toggleMenu()">Veelgestelde Vragen</a>
+    <a href="#contact" onclick="toggleMenu()">Contact opnemen</a>
+    <a href="https://www.islamiccoach.nl" target="_blank" onclick="toggleMenu()"><i class="fas fa-external-link-alt" style="margin-right:6px"></i>IslamicCoach.nl</a>
+  </div>
+</nav>
+
+<!-- ████████ HERO ████████ -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <p class="hero-label">Elke schoolvakantie &nbsp;·&nbsp; Kleine groepen &nbsp;·&nbsp; NL/TR begeleiding</p>
+  <h1>Jouw gezin naar<br><em>Mekka & Medina</em></h1>
+  <p class="hero-sub">Wij nemen families met kinderen mee op de mooiste reis van hun leven — volledig begeleid, in jouw eigen taal, op jouw tempo.</p>
+  <div class="hero-btns">
+    <a href="#aanmelden" class="btn-primary"><i class="fas fa-user-plus"></i> Aanmelden</a>
+    <a href="https://www.instagram.com/ummahtale" target="_blank" class="btn-outline"><i class="fab fa-instagram"></i> Volg ons</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Pelgrims begeleid</span></div>
+    <div class="stat"><span class="stat-num">7</span><span class="stat-label">Stappen Umrah</span></div>
+    <div class="stat"><span class="stat-num">❤️</span><span class="stat-label">Gezinnen welkom</span></div>
+    <div class="stat"><span class="stat-num">NL/TR</span><span class="stat-label">Begeleiding</span></div>
+  </div>
+  <div class="scroll-hint"><i class="fas fa-chevron-down"></i><br>Scroll verder</div>
+</section>
+
+<!-- ████████ WAAROM MET ONS ████████ -->
+<section id="waarom">
+  <div class="container">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Onze kracht</span>
+      <h2>Waarom kiezen voor <em>Aile Umresi?</em></h2>
+      <div class="divider center"></div>
+      <p>Wij begeleiden jouw gezin van A tot Z — in jouw taal, op jouw tempo, met persoonlijke aandacht.</p>
+    </div>
+    <div class="voordelen-grid">
+      <div class="voordeel-kaart fade-in">
+        <div class="voordeel-icoon"><i class="fas fa-child"></i></div>
+        <h3>Specialist Families</h3>
+        <p>Ruime ervaring met gezinnen en kinderen. De reis wordt volledig afgestemd op jullie tempo en behoeften.</p>
+      </div>
+      <div class="voordeel-kaart fade-in">
+        <div class="voordeel-icoon"><i class="fas fa-language"></i></div>
+        <h3>Nederlandstalig</h3>
+        <p>Begeleiding volledig in het Nederlands — voor onze doelgroep. Uitleg, voorbereiding en nazorg zonder taalbarrières.</p>
+      </div>
+      <div class="voordeel-kaart fade-in">
+        <div class="voordeel-icoon"><i class="fas fa-heart"></i></div>
+        <h3>Persoonlijke aanpak</h3>
+        <p>Geen massatoerismegevoel. Kleine groepen, persoonlijke aandacht en een vertrouwde begeleider die jou kent.</p>
+      </div>
+      <div class="voordeel-kaart fade-in">
+        <div class="voordeel-icoon"><i class="fas fa-users"></i></div>
+        <h3>Begeleiding voor Iedereen</h3>
+        <p>Begeleiding voor zowel mannen als vrouwen — inclusief een <strong style="color:var(--goud);font-weight:700">vrouwelijke begeleider</strong> voor de zusters in de groep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████ ERVARINGEN ████████ -->
+<section id="ervaringen">
+  <div class="container">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Echte ervaringen</span>
+      <h2>Wat families <em>zeggen</em></h2>
+      <div class="divider center"></div>
+      <p>Families die met Aile Umresi op reis gingen, in hun eigen woorden.</p>
+    </div>
+
+    <div class="ervaringen-grid">
+
+      <div class="ervaring-kaart fade-in">
+        <div class="ervaring-quote-icon">"</div>
+        <p class="ervaring-tekst">Toen we in Mekka aankwamen en de Ka'bah voor het eerst zagen, was dat een onbeschrijflijk gevoel — diepe rust en overgave in ons hart. <strong>Als we eraan terugdenken, worden we nog steeds emotioneel en willen we er zo snel mogelijk weer heen.</strong></p>
+        <div class="ervaring-sterren">★★★★★</div>
+        <div class="ervaring-naam">Familie Aslan</div>
+        <div class="ervaring-locatie">Aile Umresi deelnemers</div>
+      </div>
+
+      <div class="ervaring-kaart fade-in">
+        <div class="ervaring-quote-icon">"</div>
+        <p class="ervaring-tekst">De Umrah met het gezin was de mooiste reis van mijn leven. <strong>De onschuld en vrolijkheid van de kinderen, samen met het geduld en de inzet van onze begeleiders, maakten deze reis zowel betekenisvol als vredig.</strong> Moge Allah het herhalen.</p>
+        <div class="ervaring-sterren">★★★★★</div>
+        <div class="ervaring-naam">Familie Başpınar</div>
+        <div class="ervaring-locatie">Aile Umresi deelnemers</div>
+      </div>
+
+      <div class="ervaring-kaart fade-in">
+        <div class="ervaring-quote-icon">"</div>
+        <p class="ervaring-tekst">De begeleiding, het geduld en de warmte van Bünyamin en Rahime hoca gaven ons bij elke stap rust en vertrouwen. <strong>Met onze geweldige reisgenoten hebben we deze spirituele reis als één grote familie beleefd.</strong> Allah zij met allen tevreden.</p>
+        <div class="ervaring-sterren">★★★★★</div>
+        <div class="ervaring-naam">Familie Gumuşay</div>
+        <div class="ervaring-locatie">Aile Umresi deelnemers</div>
+      </div>
+
+      <div class="ervaring-kaart fade-in">
+        <div class="ervaring-quote-icon">"</div>
+        <p class="ervaring-tekst"><strong>De rust en de spirituele sfeer van onze Umrah als gezin zijn werkelijk niet te beschrijven — die moet je beleven.</strong> De begeleiding van Bünyamin Hoca en Rahime Hoca gaf ons groot vertrouwen en kalmte. Hartelijk dank voor alles.</p>
+        <div class="ervaring-sterren">★★★★★</div>
+        <div class="ervaring-naam">Familie Çalışkan</div>
+        <div class="ervaring-locatie">Aile Umresi deelnemers</div>
+      </div>
+
+      <div class="ervaring-kaart fade-in">
+        <div class="ervaring-quote-icon">"</div>
+        <p class="ervaring-tekst">Ik dacht dat het moeilijk zou zijn met kinderen, maar alles verliep veel mooier dan verwacht. <strong>Het moment dat ik de Rawdah in mijn droom zag en de volgende dag op diezelfde plek bad — dat vergeet ik nooit meer.</strong> Een werkelijk bijzondere ervaring.</p>
+        <div class="ervaring-sterren">★★★★★</div>
+        <div class="ervaring-naam">Familie Ekinci</div>
+        <div class="ervaring-locatie">Aile Umresi deelnemers</div>
+      </div>
+
+      <div class="ervaring-kaart fade-in">
+        <div class="ervaring-quote-icon">"</div>
+        <p class="ervaring-tekst"><strong>Onze reisgenoten werden als onze eigen familie — we zijn echt één grote Umrah-familie geworden.</strong> Het geduld en de steun van onze begeleiders maakten deze heilige reis nog mooier. Moge Allah hen allen belonen.</p>
+        <div class="ervaring-sterren">★★★★★</div>
+        <div class="ervaring-naam">Familie Irgören</div>
+        <div class="ervaring-locatie">Aile Umresi deelnemers</div>
+      </div>
+
+    </div>
+
+    <!-- STEM VAN DE KINDEREN -->
+    <div class="cocuk-yorumlar fade-in">
+      <div class="cocuk-baslik">
+        <span class="section-badge" style="font-size:0.75rem">🧒 Stem van de kinderen</span>
+      </div>
+      <div class="cocuk-grid">
+        <div class="cocuk-kaart fade-in">
+          <p>"Toen ik de Ka'bah voor het eerst zag, voelde ik me <strong>alsof ik in het paradijs was</strong> — ik werd zo emotioneel."</p>
+          <span>— Adem Emir</span>
+        </div>
+        <div class="cocuk-kaart fade-in">
+          <p>"Ik mis de Ka'bah zo erg. <strong>Ik wil er nog een keer heen...</strong>"</p>
+          <span>— Amine Hüma</span>
+        </div>
+        <div class="cocuk-kaart fade-in">
+          <p>"Toen ik de Ka'bah naderde, was ik zo verbaasd door de grootsheid ervan. <strong>Ik zag de voetafdruk van een Profeet.</strong>"</p>
+          <span>— Ahmed Alp</span>
+        </div>
+        <div class="cocuk-kaart fade-in">
+          <p>"Toen ik de Ka'bah voor het eerst zag, <strong>voelde het als een droom</strong> — ik kon het niet geloven. Ik raad het iedereen aan!"</p>
+          <span>— Alper</span>
+        </div>
+        <div class="cocuk-kaart fade-in">
+          <p>"Ik was zo opgewonden dat ik niet kon slapen. <strong>We konden niet wachten en waren zo enthousiast</strong> — de Ka'bah zien was een droom die uitkwam."</p>
+          <span>— Mustafa</span>
+        </div>
+        <div class="cocuk-kaart fade-in">
+          <p>"Toen ik de Ka'bah zag, klopte mijn hart zo snel. <strong>Alles voelde als een droom — zo bijzonder.</strong> Ik heb zelfs twee keer Umrah kunnen doen!"</p>
+          <span>— Eslem</span>
+        </div>
+        <div class="cocuk-kaart fade-in">
+          <p>"De Umrah heeft mij <strong>volledig veranderd</strong> — ik draag nu met veel plezier mijn hoofddoek. Toen ik daar was dacht ik: <em>'O mijn Allah, ik sta op de plek waar onze Profeet ﷺ geboren is.'</em> Op het moment dat ik de Ka'bah zag was ik betoverd — <strong>haar aanraken gaf mij diepe rust.</strong>"</p>
+          <span>— Meryem Hafsa</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ████████ VOLGENDE REIZEN ████████ -->
+<section id="reizen" style="background:#0d0d0d; padding:56px 24px 40px;">
+  <div class="container">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Beschikbare data</span>
+      <h2>Volgende <em>groepsreizen</em></h2>
+      <div class="divider center"></div>
+      <p>Wij vertrekken elk schoolvakantie. Beperkt aantal plaatsen per reis.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:680px; margin:0 auto;" class="fade-in">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,162,39,0.35); border-radius:14px; padding:28px; text-align:center;">
+        <div style="font-size:1.8rem; margin-bottom:10px;">🍂</div>
+        <div style="font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--goud); font-weight:600; margin-bottom:8px;">Herfstvakantie</div>
+        <div style="font-size:1.1rem; font-weight:800; color:#fff; margin-bottom:10px;">Oktober 2025</div>
+        <div style="font-size:0.83rem; color:rgba(255,255,255,0.55); margin-bottom:18px;">Kleine groep · NL/TR begeleiding</div>
+        <a href="#aanmelden" style="display:inline-block; padding:10px 24px; border-radius:50px; border:1px solid rgba(201,162,39,0.5); color:var(--goud); font-size:0.83rem; font-weight:600; transition:all 0.2s;">Aanmelden</a>
+      </div>
+      <div style="background:rgba(201,162,39,0.08); border:1px solid rgba(201,162,39,0.55); border-radius:14px; padding:28px; text-align:center; position:relative;">
+        <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--goud); color:#0d0d0d; font-size:0.65rem; font-weight:700; padding:4px 14px; border-radius:20px; letter-spacing:1px; text-transform:uppercase;">Populair</div>
+        <div style="font-size:1.8rem; margin-bottom:10px;">❄️</div>
+        <div style="font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--goud); font-weight:600; margin-bottom:8px;">Wintervakantie</div>
+        <div style="font-size:1.1rem; font-weight:800; color:#fff; margin-bottom:10px;">December 2025</div>
+        <div style="font-size:0.83rem; color:rgba(255,255,255,0.55); margin-bottom:18px;">Kleine groep · NL/TR begeleiding</div>
+        <a href="#aanmelden" style="display:inline-block; padding:10px 24px; border-radius:50px; background:var(--goud); color:#0d0d0d; font-size:0.83rem; font-weight:700; transition:all 0.2s;">Aanmelden</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████ GALERIJ ████████ -->
+<section id="galerij" style="background:#111111; padding:72px 24px;">
+  <div class="container">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Onze reizen</span>
+      <h2>Beelden van <em>onderweg</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;" class="fade-in">
+      <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.09); position:relative; aspect-ratio:4/3; background:#1a1a1a;">
+        <img src="images/groep1.jpg" alt="Groepsreis" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s ease;">
+        <div style="position:absolute; bottom:0; left:0; right:0; padding:14px 16px; background:linear-gradient(transparent, rgba(0,0,0,0.75)); color:#fff; font-size:0.85rem; font-weight:600;">Groepsreis 2024</div>
+      </div>
+      <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.09); position:relative; aspect-ratio:4/3; background:#1a1a1a;">
+        <img src="images/groep2.jpg" alt="Bij de Ka'bah" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s ease;">
+        <div style="position:absolute; bottom:0; left:0; right:0; padding:14px 16px; background:linear-gradient(transparent, rgba(0,0,0,0.75)); color:#fff; font-size:0.85rem; font-weight:600;">Bij de Ka'bah</div>
+      </div>
+      <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.09); position:relative; aspect-ratio:4/3; background:#1a1a1a;">
+        <img src="images/medina.jpg" alt="Masjid an-Nabawi" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s ease;">
+        <div style="position:absolute; bottom:0; left:0; right:0; padding:14px 16px; background:linear-gradient(transparent, rgba(0,0,0,0.75)); color:#fff; font-size:0.85rem; font-weight:600;">Masjid an-Nabawi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████ AANMELDEN ████████ -->
+<section id="aanmelden">
+  <div class="aanmeld-banner">
+    <div class="aanmeld-tekst fade-in">
+      <span class="badge">Gratis aanmelden</span>
+      <h2>Ontvang begeleiding & updates voor jouw Umrah-reis</h2>
+      <p>Meld je aan en ontvang gratis onze Umrah-tips, nieuws over groepsreizen en persoonlijk advies voor jouw gezin.</p>
+      <div class="aanmeld-voordelen">
+        <span><i class="fas fa-check-circle"></i> Gratis Umrah-tips per e-mail</span>
+        <span><i class="fas fa-check-circle"></i> Nieuws over groepsreizen & data</span>
+        <span><i class="fas fa-check-circle"></i> Persoonlijk advies van Bunyamin</span>
+        <span><i class="fas fa-check-circle"></i> Als eerste op de hoogte van nieuwe data</span>
+      </div>
+    </div>
+    <div class="aanmeld-formulier fade-in">
+      <h3><i class="fas fa-envelope-open-text" style="margin-right:8px"></i>Aanmelden is gratis</h3>
+      <form id="aanmeldForm">
+        <div class="aanmeld-veld">
+          <label>Jouw naam *</label>
+          <input type="text" name="naam" id="aanmeldNaam" placeholder="Voornaam en achternaam" required>
+        </div>
+        <div class="aanmeld-veld">
+          <label>E-mailadres *</label>
+          <input type="email" name="email" id="aanmeldEmail" placeholder="jouw@email.nl" required>
+        </div>
+        <div class="aanmeld-veld">
+          <label>Situatie</label>
+          <select name="situatie" id="aanmeldSituatie">
+            <option value="">Selecteer jouw situatie...</option>
+            <option value="eerste-keer">Eerste keer Umrah</option>
+            <option value="met-kinderen">Reizen met kinderen</option>
+            <option value="stel">Stel (zonder kinderen)</option>
+            <option value="alleen">Alleen</option>
+            <option value="al-geweest">Al eerder geweest</option>
+          </select>
+        </div>
+        <button type="button" class="aanmeld-knop" onclick="aanmelden()" id="aanmeldKnop">
+          <i class="fas fa-paper-plane"></i> Aanmelden
+        </button>
+        <p class="aanmeld-privacy"><i class="fas fa-lock" style="margin-right:4px"></i>Jouw gegevens worden nooit gedeeld met derden.</p>
+        <p class="aanmeld-fout" id="aanmeldFout">Er ging iets mis. Probeer het opnieuw of stuur ons een e-mail.</p>
+      </form>
+      <div class="aanmeld-succes" id="aanmeldSucces">
+        <div class="succes-icoon">🎉</div>
+        <h4>Jazakallah khair! Je bent aangemeld.</h4>
+        <p>Je ontvangt binnenkort een bevestiging op jouw e-mailadres. Wij kijken ernaar uit om jou te begeleiden!</p>
+      </div>
+    </div>
+  </div>
+  <div class="aanmeld-teller">
+    <strong><i class="fas fa-users"></i> Sluit je aan</strong> bij andere families die zich al hebben aangemeld voor begeleiding op weg naar Mekka.
+  </div>
+</section>
+
+<!-- ████████ WAT IS UMRAH ████████ -->
+<section id="wat-is-umrah">
+  <div class="container">
+    <div class="uitleg-grid">
+      <div class="uitleg-tekst fade-in">
+        <span class="section-badge">Introductie</span>
+        <div class="section-title">
+          <h2>Wat is de Umrah?</h2>
+          <div class="divider"></div>
+        </div>
+        <h3>De kleine bedevaart naar Mekka</h3>
+        <p>De Umrah is een heilige pelgrimstocht naar Mekka (Saudi-Arabië). In tegenstelling tot de Hadj, die verplicht is en slechts op een vast tijdstip plaatsvindt, kan de Umrah het gehele jaar door worden uitgevoerd.</p>
+        <p>De Umrah bestaat uit een aantal rituelen die met grote spirituele betekenis worden verricht: het aantrekken van de Ihraam-kleding, het verrichten van de Tawaf (rondgang om de Ka'bah), de Sa'i (wandeling tussen Safa en Marwa) en het afscheren of knippen van het haar.</p>
+        <div class="uitleg-highlight">
+          <strong>De Profeet ﷺ zei:</strong> <em>"Van de ene Umrah tot de andere is een boetedoening voor alles wat ertussen plaatsvond."</em><br>
+          <small style="color:#888;">— Sahih Al-Bukhari & Muslim</small>
+        </div>
+        <p>Voor velen is de Umrah een diep ontroerende ervaring — een moment van spirituele vernieuwing, nabijheid tot Allah en dankbaarheid.</p>
+      </div>
+      <div class="info-kaarten fade-in">
+        <div class="info-kaart">
+          <div class="icoon">📅</div>
+          <h4>Heel het jaar</h4>
+          <p>De Umrah kan op elk moment van het jaar worden verricht, buiten de Hadj-periode.</p>
+        </div>
+        <div class="info-kaart">
+          <div class="icoon">👨‍👩‍👧‍👦</div>
+          <h4>Voor iedereen</h4>
+          <p>Mannen, vrouwen en kinderen kunnen samen de Umrah verrichten.</p>
+        </div>
+        <div class="info-kaart">
+          <div class="icoon">🕌</div>
+          <h4>Mekka & Medina</h4>
+          <p>De reis omvat bezoeken aan de heilige steden Mekka en Medina.</p>
+        </div>
+        <div class="info-kaart">
+          <div class="icoon">📿</div>
+          <h4>Spirituele reiniging</h4>
+          <p>De Umrah wist zonden weg en versterkt de band met Allah.</p>
+        </div>
+        <div class="info-kaart" style="grid-column:1/-1; border-top-color:var(--groen);">
+          <div class="icoon">🇸🇦</div>
+          <h4>Visum vereist</h4>
+          <p>Je hebt een geldig paspoort en Umrah-visum nodig. Wij helpen je hiermee!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████ OVER BUNYAMIN ████████ -->
+<section id="over-bunyamin">
+  <div class="container">
+    <div class="bunyamin-grid">
+      <div class="bunyamin-foto fade-in">
+        <div class="bunyamin-avatar">
+          <img src="images/bunyamin.jpg" alt="Bunyamin Yildiz" onerror="this.style.display='none'; this.parentElement.innerHTML='BY';">
+        </div>
+        <div class="bunyamin-naam">Bunyamin Yildiz</div>
+        <div class="bunyamin-functie">Umrah-begeleider & Islamic Coach</div>
+        <a href="https://www.islamiccoach.nl" target="_blank" class="btn-islamiccoach" style="margin-top:16px">
+          <i class="fas fa-external-link-alt"></i> IslamicCoach.nl
+        </a>
+      </div>
+      <div class="bunyamin-tekst fade-in">
+        <span class="section-badge">De begeleider</span>
+        <div class="section-title">
+          <h2>Wie is Bunyamin?</h2>
+          <div class="divider"></div>
+        </div>
+        <p>Ik ben Islamic Coach en begeleider van Umrah-groepen. Elk jaar neem ik in de schoolvakanties families mee naar Mekka en Medina. Mijn aanpak is persoonlijk, Nederlandstalig en gericht op gezinnen — ook met jonge kinderen.</p>
+        <p>De begeleiding begint al vóór vertrek: met uitgebreide voorbereiding, du'a-kaarten en praktische tips. Ik begeleid zowel mannen als vrouwen — de groep beschikt over een vrouwelijke begeleider voor de zusters.</p>
+        <p>Naast Umrah-begeleiding werk ik als Islamic Coach: ik begeleid moslims bij persoonlijke groei, geloof en levensvragen. Meer hierover vind je op mijn website.</p>
+        <div class="bunyamin-stats">
+          <div class="bstat"><span class="bstat-num">500+</span><span class="bstat-label">Pelgrims begeleid</span></div>
+          <div class="bstat"><span class="bstat-num">✓</span><span class="bstat-label">Met ervaring</span></div>
+          <div class="bstat"><span class="bstat-num">NL/TR</span><span class="bstat-label">Begeleiding</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████ STAPPEN VAN DE UMRAH ████████ -->
+<section id="stappen">
+  <div class="container">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Hoe werkt het?</span>
+      <h2>De 7 Stappen van de Umrah</h2>
+      <div class="divider center"></div>
+      <p>De Umrah bestaat uit een aantal rituelen die in een bepaalde volgorde worden verricht. Hier is een overzicht.</p>
+    </div>
+    <div class="tijdlijn">
+
+      <div class="stap fade-in">
+        <div class="stap-nummer">1</div>
+        <div class="stap-inhoud">
+          <span class="stap-arabic">الإحرام</span>
+          <h3>Ihraam aandoen (bij de Miqaat)</h3>
+          <p>Voor mannen: twee witte, ongestikte doeken. Voor vrouwen: bescheiden kleding. De Ihraam wordt aangetrokken op een aangewezen plek (Miqaat) vóór het betreden van Mekka. Vanaf dit moment gelden speciale regels.</p>
+          <span class="stap-tip"><i class="fas fa-lightbulb"></i> Tip: Koop de Ihraam vooraf in Nederland bij een islamitische winkel.</span>
+        </div>
+      </div>
+
+      <div class="stap fade-in">
+        <div class="stap-nummer">2</div>
+        <div class="stap-inhoud">
+          <span class="stap-arabic">النية</span>
+          <h3>Niyyah uitspreken (voornemen)</h3>
+          <p>Spreek bij de Miqaat het voornemen (niyyah) uit om de Umrah te verrichten. Dit wordt uitgesproken als: <em>"Labbayk Allahuma Umratan"</em> — gevolgd door de Talbiyah.</p>
+        </div>
+      </div>
+
+      <div class="stap fade-in">
+        <div class="stap-nummer">3</div>
+        <div class="stap-inhoud">
+          <span class="stap-arabic">التلبية</span>
+          <h3>Talbiyah reciteren</h3>
+          <p>Vanaf het aantrekken van de Ihraam totdat de Tawaf begint, wordt de Talbiyah gereciteerd:<br><em style="color:var(--groen-mid);">"Labbayk Allahuma Labbayk, Labbayk la sharika laka Labbayk, innal-hamda wan-ni'mata laka wal-mulk, la sharika lak."</em></p>
+        </div>
+      </div>
+
+      <div class="stap fade-in">
+        <div class="stap-nummer">4</div>
+        <div class="stap-inhoud">
+          <span class="stap-arabic">الطواف</span>
+          <h3>Tawaf — 7 rondgangen om de Ka'bah</h3>
+          <p>Bij aankomst in de Grote Moskee (Masjid al-Haram) verricht je zeven rondgangen (tawaf) tegen de klok in om de Ka'bah. Elke rondgang begint en eindigt ter hoogte van de Zwarte Steen (Hajar al-Aswad).</p>
+          <span class="stap-tip"><i class="fas fa-lightbulb"></i> Tip: Leer de du'a's voor Tawaf van tevoren uit je hoofd of sla ze op je telefoon op.</span>
+        </div>
+      </div>
+
+      <div class="stap fade-in">
+        <div class="stap-nummer">5</div>
+        <div class="stap-inhoud">
+          <span class="stap-arabic">السعي</span>
+          <h3>Sa'i — 7 keer tussen Safa en Marwa</h3>
+          <p>Na de Tawaf verricht je de Sa'i: zeven keer heen en weer lopen tussen de heuvels Safa en Marwa. Dit herdenkt de zoektocht van Hajar (de vrouw van Ibrahim ﻋﻠﻴﻪ ﺍﻟﺴﻼﻡ) naar water voor haar zoon Ismail.</p>
+        </div>
+      </div>
+
+      <div class="stap fade-in">
+        <div class="stap-nummer">6</div>
+        <div class="stap-inhoud">
+          <span class="stap-arabic">الحلق / التقصير</span>
+          <h3>Haar afscheren of knippen (Tahallul)</h3>
+          <p>Na de Sa'i scheren mannen hun hoofd kaal (aanbevolen) of knippen zij het haar gelijkmatig kort. Vrouwen knippen een klein stukje van hun haar af. Hiermee eindigt de Umrah en vervalt de staat van Ihraam.</p>
+        </div>
+      </div>
+
+      <div class="stap fade-in">
+        <div class="stap-nummer">7</div>
+        <div class="stap-inhoud">
+          <span class="stap-arabic">المدينة المنورة</span>
+          <h3>Bezoek aan Medina (aanbevolen)</h3>
+          <p>Hoewel geen verplicht onderdeel van de Umrah, bezoeken de meeste pelgrims ook Medina: de stad van de Profeet ﷺ. Hier bevindt zich de Masjid an-Nabawi en het graf van de Profeet ﷺ — een bijzonder emotioneel moment voor elke moslim.</p>
+          <span class="stap-tip"><i class="fas fa-star"></i> Aanbevolen: Download de Nusuk-app voor toegang tot de Rawdah in Medina.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ████████ CHECKLIST ████████ -->
+<section id="checklist">
+  <div class="container">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Voorbereiding</span>
+      <h2>Umrah Checklist</h2>
+      <div class="divider center"></div>
+      <p>Vink alles af wat je al klaar hebt. De browser onthoudt je voortgang automatisch.</p>
+    </div>
+
+    <div class="checklist-slot">
+    <!-- LOGIN MUUR — verbergt checklist voor niet-aangemelde bezoekers -->
+    <div class="login-muur" id="loginMuur">
+      <div class="login-box">
+        <div class="slot-icoon">🔒</div>
+        <h3>Checklist — Persoonlijk Akkoord</h3>
+        <p>Meld je aan voor de leden-ruimte. De checklist vereist een persoonlijk akkoord van Bunyamin.</p>
+        <div class="login-tabs">
+          <button class="login-tab actief" onclick="toonLoginPaneel('registreer')">Nieuw account</button>
+          <button class="login-tab" onclick="toonLoginPaneel('login')">Al aangemeld</button>
+        </div>
+        <div class="login-paneel actief" id="paneel-registreer">
+          <div class="login-veld">
+            <label>Jouw naam *</label>
+            <input type="text" id="reg-naam" placeholder="Voornaam" autocomplete="name">
+          </div>
+          <div class="login-veld">
+            <label>E-mailadres *</label>
+            <input type="email" id="reg-email" placeholder="jouw@email.nl" autocomplete="email">
+          </div>
+          <div class="login-veld">
+            <label>Situatie</label>
+            <select id="reg-situatie">
+              <option value="">Selecteer...</option>
+              <option value="eerste-keer">Eerste keer Umrah</option>
+              <option value="met-kinderen">Reizen met kinderen</option>
+              <option value="stel">Stel (zonder kinderen)</option>
+              <option value="alleen">Alleen</option>
+              <option value="al-geweest">Al eerder geweest</option>
+            </select>
+          </div>
+          <button class="login-knop" onclick="registreren()"><i class="fas fa-user-plus"></i> Account aanmaken</button>
+          <p class="login-fout" id="reg-fout"></p>
+        </div>
+        <div class="login-paneel" id="paneel-login">
+          <div class="login-veld">
+            <label>E-mailadres</label>
+            <input type="email" id="login-email" placeholder="jouw@email.nl" autocomplete="email">
+          </div>
+          <button class="login-knop" onclick="inloggen()"><i class="fas fa-lock-open"></i> Inloggen</button>
+          <p class="login-fout" id="login-fout"></p>
+          <div class="login-wissel">Nog geen account? <span onclick="toonLoginPaneel('registreer')">Registreer hier gratis</span></div>
+        </div>
+        <div class="login-paneel" id="paneel-wacht">
+          <div style="text-align:center; padding:8px 0 16px">
+            <div style="font-size:1.8rem; margin-bottom:10px">⏳</div>
+            <p style="color:var(--grijs); font-size:0.88rem; margin-bottom:16px;">Je bent aangemeld! Voor de checklist heb je een persoonlijk akkoord van Bunyamin nodig.</p>
+          </div>
+          <div class="login-veld">
+            <label>Toegangscode checklist</label>
+            <input type="text" id="checklist-code" placeholder="Voer jouw code in...">
+          </div>
+          <button class="login-knop" onclick="controleerChecklistCode()">
+            <i class="fas fa-unlock"></i> Checklist openen
+          </button>
+          <p class="login-fout" id="code-fout"></p>
+        </div>
+      </div>
+    </div>
+    <!-- EINDE LOGIN MUUR -->
+
+    <div class="checklist-voortgang-balk fade-in">
+      <div class="voortgang-info">
+        <h3>Jouw voortgang</h3>
+        <div class="voortgang-balk-outer">
+          <div class="voortgang-balk-inner" id="voortgangBalk" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="voortgang-getal" id="voortgangGetal">0 <span>/ 0 klaar</span></div>
+    </div>
+
+    <div class="checklist-tabs fade-in">
+      <button class="tab-btn actief" onclick="toonCategorie('documenten')">📄 Documenten</button>
+      <button class="tab-btn" onclick="toonCategorie('kleding-man')">👘 Kleding Mannen</button>
+      <button class="tab-btn" onclick="toonCategorie('kleding-vrouw')">🧕 Kleding Vrouwen</button>
+      <button class="tab-btn" onclick="toonCategorie('verzorging')">🧴 Hygiene</button>
+      <button class="tab-btn" onclick="toonCategorie('medicijnen')">💊 Medicijnen</button>
+      <button class="tab-btn" onclick="toonCategorie('spiritueel')">📿 Spiritueel</button>
+      <button class="tab-btn" onclick="toonCategorie('praktisch')">🎒 Praktisch</button>
+      <button class="tab-btn" onclick="toonCategorie('kinderen')">🧸 Kinderen</button>
+    </div>
+
+    <!-- DOCUMENTEN -->
+    <div id="documenten" class="checklist-categorie actief fade-in">
+      <div class="checklist-grid">
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Paspoort (minimaal 6 maanden geldig)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Umrah-visum digitaal opgeslagen op telefoon</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Vliegtickets (heen en terug) uitgeprint of opgeslagen</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Reisverzekering afgesloten</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Vaccinatiebewijs Meningitis ACYW135 (naar keuze, aanbevolen)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Nusuk-app gedownload</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Kopieën van alle documenten (digitaal + papier)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Noodcontacten opgeschreven</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Hotelbevestigingen opgeslagen</span></div>
+      </div>
+    </div>
+
+    <!-- KLEDING MANNEN -->
+    <div id="kleding-man" class="checklist-categorie fade-in">
+      <div class="checklist-grid">
+        <div class="checklist-notitie"><i class="fas fa-thermometer-half"></i><span>Het is ongeveer <strong>40°C</strong> — neem lichte, luchtige kleding mee. Medina is 's ochtends koud, neem een jas of poncho mee!</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Ihraam-kleding (1 stuks)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Ihraam-riem of gewone riem</span></div>
+        <div class="checklist-notitie"><i class="fas fa-shoe-prints"></i><span><strong>Ihraam-terlik vereisten:</strong> Zonder stiksel, vóórkant én hak open (let op: als een nylon wudu-slippertje). Tip: neem daarnaast Crocs voor dagelijks gebruik.</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Ihraam-slippers (diknaadloos, voor- en achterkant open)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Comfortabele slippers voor dagelijks gebruik (bijv. Crocs — optioneel)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Sportschoenen / comfortabele loopschoenen (optioneel)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Lichte, katoenen kleding (broeken, t-shirts) — zweetabsorberend</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Jas / poncho / vest voor koude ochtenden in Medina</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Veel ondergoed en sokken (minstens 7+ stuks — wassen is niet altijd mogelijk)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Zweetbeschermende onderkleding (katoenen sportshirts)</span></div>
+      </div>
+    </div>
+
+    <!-- KLEDING VROUWEN -->
+    <div id="kleding-vrouw" class="checklist-categorie fade-in">
+      <div class="checklist-grid">
+        <div class="checklist-notitie"><i class="fas fa-thermometer-half"></i><span>Het is erg warm (~40°C). Neem lichte ferace/abaya mee die niet te zwaar zijn. <strong>Medina ochtenden zijn koud</strong> — neem een jas of poncho mee!</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Lichte ferace / abaya (niet te dik, ademend materiaal)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Katoenen onderkledij (broeken, shirts) — zweetabsorberend</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Meerdere hoofddoeken (minimaal 5-6)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Comfortabele slippers of schoenen voor in de Haram</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Sportschoenen / comfortabele loopschoenen (optioneel)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Jas / poncho / vest voor koude ochtenden in Medina</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Veel ondergoed en sokken (minstens 7+ stuks)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Kleine schaar voor haar knippen (Tahallul) — in koffer, NIET in handbagage!</span></div>
+      </div>
+    </div>
+
+    <!-- HYGIENE -->
+    <div id="verzorging" class="checklist-categorie fade-in">
+      <div class="checklist-grid">
+        <div class="checklist-notitie"><i class="fas fa-ban"></i><span>Tijdens Ihraam zijn <strong>geurende producten verboden</strong>. Neem geurloze varianten mee voor die periode. Normaal gebruik is buiten Ihraam gewoon toegestaan.</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Geurloze shampoo (voor tijdens Ihraam)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Normale shampoo (voor buiten Ihraam)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Geurloze deodorant (voor tijdens Ihraam)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Normale deodorant (voor buiten Ihraam)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Zonnebrandcrème SPF 50+ (geurloos)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Zonnebril</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Tandenborstel en tandpasta</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Miswak</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Trekham / tanden kam</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Nagelknipper</span></div>
+        <div class="checklist-notitie"><i class="fas fa-star"></i><span><strong>Muslin doek / Hydrofieldoek</strong> (NL: hydrofieldoek, 70×70 cm voor volwassenen) — ideaal als zweildoek in de Haram, droogt snel na wudu. Heel nuttig!</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Hydrofieldoek / muslin doek (70×70 cm) — als zweildoek in de Haram</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Kleine handdoek</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Wattenstaafjes vochtige doekjes (water-gebaseerd — ook tijdens Ihraam te gebruiken)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Spier-spray of ontspannende crème voor de benen (intensief lopen!)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Luiercrème of babypóeder (voor mannen i.v.m. Ihraam-wrijving)</span></div>
+      </div>
+    </div>
+
+    <!-- MEDICIJNEN -->
+    <div id="medicijnen" class="checklist-categorie fade-in">
+      <div class="checklist-grid">
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Pijnstillers — paracetamol en/of ibuprofen</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Vitamine C / Magnesium / dagelijkse vitamines</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Propolis capsules (weerstand verhogen)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Misselijkheidsmiddel (anti-nausea)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Diarreemiddel — Loperamide (let op juiste leeftijdscategorie)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Keelpastilles — Strepsils of Propolis-pastilles (bijv. Holland & Barrett)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Neusspray</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Salie- of gemberthee zakjes</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Eigen vaste medicijnen (voldoende voor de hele reis)</span></div>
+        <div class="checklist-notitie"><i class="fas fa-venus"></i><span><strong>Vrouwen:</strong> Overleg met je arts over menstruatieonderdrukking tijdens de Umrah. Vraag naar <strong>Primolut</strong> of een alternatief. Neem dit in ieder geval mee als voorzorgsmaatregel.</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Menstruatie-uitstelstabletten (na advies arts — bijv. Primolut)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Kleine EHBO-set (pleisters, verband, jodium)</span></div>
+      </div>
+    </div>
+
+    <!-- SPIRITUEEL -->
+    <div id="spiritueel" class="checklist-categorie fade-in">
+      <div class="checklist-grid">
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Stappen van de Umrah geleerd en geoefend</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Talbiyah uit het hoofd geleerd</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Du'a's voor Tawaf opgeslagen of uitgeprint</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Du'a's voor Sa'i opgeslagen of uitgeprint</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Persoonlijke du'a-lijst opgesteld (namen van dierbaren, eigen wensen)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Kleine Koran of Koran-app</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Tasbih / zikirmatik (gebedskralen voor tijdens de reis)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Seccade / gebedskleed (voor onderweg én in de Haram)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Nusuk-app: randevu voor Rawdah (Medina) op tijd aanvragen!</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Schulden geregeld voor vertrek</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Vergiffenis gevraagd aan mensen dicht bij je</span></div>
+      </div>
+    </div>
+
+    <!-- PRAKTISCH -->
+    <div id="praktisch" class="checklist-categorie fade-in">
+      <div class="checklist-grid">
+        <div class="checklist-notitie"><i class="fas fa-bag-shopping"></i><span><strong>Tas-tip:</strong> Kies de lichtste tas die je hebt — groot genoeg voor water, kleine handdoek en slippers. De <strong>Quechua</strong>-tas (Decathlon) werd door veel jonge pelgrims aangeraden vanwege zijn lichte gewicht.</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Lichte kleine rugtas voor in de Haram (bijv. Quechua van Decathlon)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Herbruikbare waterfles</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Kleine noten- en droogvruchtpakketjes (voor lange wachttijden)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Ontbijt-lekkernijen van thuis (pindakaas, nutella, koekjes)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Saudi-adapter (Type G stekker — anders dan Nederland!)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Powerbank (opgeladen)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Saudi Riyal (SAR) gewisseld</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Internationaal belpakket of lokale SIM</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Zakjes voor schoenen bij het betreden van de moskee</span></div>
+        <div class="checklist-notitie"><i class="fas fa-toilet-paper"></i><span>De meeste toiletten in de Haram zijn <strong>ala turka</strong> (gehurkt). Neem altijd wc-papier of zakdoekjes mee in je rugtas!</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Wc-papier of tissues in de rugtas</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Klein pakje wasmiddel (voor noodwas in hotel)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Vuilniszakken 20-25L (voor schoenen in koffer, of dadels verpakken op terugreis)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Plakband / klemband (voor koffer op terugreis)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Paraplu of opklapbaar zonnescherm</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Thuis geregeld voor reisduur (post, planten, sleutels buren)</span></div>
+      </div>
+    </div>
+
+    <!-- KINDEREN -->
+    <div id="kinderen" class="checklist-categorie fade-in">
+      <div class="checklist-grid">
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Paspoort / identiteitsbewijs kind</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Geboortebewijs (voor jonge kinderen)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Eigen kleine rugzak voor het kind (voelt speciaal en verdeelt bagage)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Ruim extra kleding (meer dan voor volwassenen)</span></div>
+        <div class="checklist-notitie"><i class="fas fa-cookie-bite"></i><span><strong>Snacks voor kinderen:</strong> Neem snacks mee die niet smelten, niet lekken en niet ruiken — droge crackers, rijstwafels, gedroogd fruit, noten.</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Droge snacks: crackers, gedroogd fruit, noten, koekjes</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Favoriete knuffel of klein speelgoed</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Kindvriendelijke du'a-kaarten / boekjes</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Polsbandje met naam en telefoonnummer ouder</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Koortsmiddel voor kinderen (Paracetamol siroop) + koortsthermometer</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Diarreemiddel voor kinderen (ORS-poeder — juiste leeftijdsdosering!)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Luiertas en luiers (voor baby's en peuters)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Kinderwagen of draagzak (voor de lange wandelingen)</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Hydrofieldoek (kleine maat) als zweildoek voor kinderen in de Haram</span></div>
+        <div class="checklist-item" onclick="vinkAan(this)"><div class="vinkje"><i class="fas fa-check" style="font-size:0.7rem"></i></div><span class="item-label">Geurloze zonnebrandcrème voor kinderen (SPF 50+)</span></div>
+      </div>
+    </div>
+
+    <button class="checklist-knop-reset" onclick="resetChecklist()"><i class="fas fa-rotate-left"></i> Alles wissen</button>
+    </div><!-- einde checklist-slot -->
+  </div>
+</section>
+
+<!-- ████████ LEDEN-CONTENT ████████ -->
+<section id="leden-content">
+  <div class="container">
+
+    <!-- Inloggen voor exclusieve inhoud (verborgen na login) -->
+    <div id="ledenLoginWall" class="leden-login-wall">
+      <div class="section-title center fade-in">
+        <span class="section-badge">Exclusieve inhoud</span>
+        <h2>Leden-ruimte</h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="login-box" style="margin:0 auto">
+        <div class="slot-icoon">🔒</div>
+        <h3>Aanmelden voor exclusieve inhoud</h3>
+        <p>Meld je gratis aan via de checklist-sectie om du'a-kaarten, reisschema en kinderactiviteiten te bekijken.</p>
+        <button class="login-knop" onclick="document.getElementById('checklist').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-list-check"></i> Naar de checklist &amp; aanmelden
+        </button>
+      </div>
+    </div>
+
+    <!-- Exclusieve inhoud (zichtbaar na login) -->
+    <div id="ledenInhoud" style="display:none">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Alleen voor leden</span>
+      <h2>Jouw Leden-ruimte</h2>
+      <div class="divider center"></div>
+      <p>Exclusieve inhoud speciaal voor jou — du'a-kaarten, reisschema, kleurplaten voor kinderen en een persoonlijk welkomstbericht.</p>
+    </div>
+
+    <div class="leden-tabs fade-in">
+      <button class="leden-tab-btn actief" onclick="toonLedenPaneel('duas')">🤲 Du'a-kaarten</button>
+      <button class="leden-tab-btn" onclick="toonLedenPaneel('schema')">📅 Reisschema</button>
+      <button class="leden-tab-btn" onclick="toonLedenPaneel('kinderen')">🎨 Activiteiten Kinderen</button>
+      <button class="leden-tab-btn" onclick="toonLedenPaneel('welkomst')">💌 Welkomstbericht</button>
+      <button class="leden-tab-btn" onclick="toonLedenPaneel('gidsen')">📖 Umrah Gidsen</button>
+    </div>
+
+    <!-- DU'A KAARTEN -->
+    <div id="leden-duas" class="leden-paneel actief fade-in">
+      <div class="dua-grid">
+
+        <div class="dua-kaart">
+          <div class="dua-titel">Bij eerste aanblik van de Ka'bah</div>
+          <div class="dua-arabisch">اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، حَيِّنَا رَبَّنَا بِالسَّلَامِ</div>
+          <div class="dua-transliteratie">Allāhumma anta s-salāmu wa minka s-salāmu, ḥayyinā rabbanā bi s-salāmi</div>
+          <div class="dua-vertaling">"O Allah, U bent de Vrede en van U komt de Vrede. Ontvang ons, onze Heer, met Vrede."</div>
+        </div>
+
+        <div class="dua-kaart">
+          <div class="dua-titel">Bij de Hajar al-Aswad (Zwarte Steen)</div>
+          <div class="dua-arabisch">بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ</div>
+          <div class="dua-transliteratie">Bismillāhi wallāhu akbar</div>
+          <div class="dua-vertaling">"In de naam van Allah, en Allah is de Grootste."</div>
+        </div>
+
+        <div class="dua-kaart">
+          <div class="dua-titel">Tijdens de Tawaf (algemeen)</div>
+          <div class="dua-arabisch">سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ</div>
+          <div class="dua-transliteratie">Subḥānallāhi wal-ḥamdu lillāhi wa lā ilāha illallāhu wallāhu akbar</div>
+          <div class="dua-vertaling">"Glorie aan Allah, alle lof komt Allah toe, er is geen god dan Allah, en Allah is de Grootste."</div>
+        </div>
+
+        <div class="dua-kaart">
+          <div class="dua-titel">Bij Maqam Ibrahim</div>
+          <div class="dua-arabisch">وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى</div>
+          <div class="dua-transliteratie">Wattakhidhū min maqāmi Ibrāhīma muṣallā</div>
+          <div class="dua-vertaling">"En neem de standplaats van Ibrahim als gebedsplaats." (Koran 2:125)</div>
+        </div>
+
+        <div class="dua-kaart">
+          <div class="dua-titel">Zamzam water drinken</div>
+          <div class="dua-arabisch">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا وَاسِعًا وَشِفَاءً مِنْ كُلِّ دَاءٍ</div>
+          <div class="dua-transliteratie">Allāhumma innī as'aluka 'ilman nāfi'an wa rizqan wāsi'an wa shifā'an min kulli dā'</div>
+          <div class="dua-vertaling">"O Allah, ik vraag U nuttige kennis, ruime voorziening en genezing van elke ziekte."</div>
+        </div>
+
+        <div class="dua-kaart">
+          <div class="dua-titel">Bij Safa (begin Sa'i)</div>
+          <div class="dua-arabisch">إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ</div>
+          <div class="dua-transliteratie">Inna ṣ-ṣafā wal-marwata min sha'ā'iri llāh</div>
+          <div class="dua-vertaling">"Voorwaar, Safa en Marwa behoren tot de tekenen van Allah." (Koran 2:158)</div>
+        </div>
+
+        <div class="dua-kaart">
+          <div class="dua-titel">Bij Marwa (einde Sa'i)</div>
+          <div class="dua-arabisch">اللَّهُمَّ اغْفِرْ وَارْحَمْ وَأَنْتَ الأَعَزُّ الأَكْرَمُ</div>
+          <div class="dua-transliteratie">Allāhumma ghfir warḥam wa anta l-a'azzu l-akram</div>
+          <div class="dua-vertaling">"O Allah, vergeef en ontferm U, U bent de Meest Verheven, de Meest Edelmoedige."</div>
+        </div>
+
+        <div class="dua-kaart">
+          <div class="dua-titel">In de Rawdah — Medina</div>
+          <div class="dua-arabisch">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</div>
+          <div class="dua-transliteratie">Allāhumma ṣalli wa sallim 'alā nabiyyinā Muḥammad</div>
+          <div class="dua-vertaling">"O Allah, schenk zegeningen en vrede over onze Profeet Muhammad ﷺ."</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- REISSCHEMA -->
+    <div id="leden-schema" class="leden-paneel fade-in">
+      <div style="max-width:700px; margin:0 auto;">
+        <div class="schema-dag">
+          <div class="schema-dag-num">1</div>
+          <div class="schema-dag-inhoud">
+            <h4>Dag 1 — Aankomst Jeddah → Mekka</h4>
+            <p>Vlucht naar Jeddah, transfer per bus naar Mekka. Ihraam aandoen vóór aankomst Miqaat. Inchecken hotel, rust. 's Avonds optioneel: eerste verkenning van de Haram.</p>
+          </div>
+        </div>
+        <div class="schema-dag">
+          <div class="schema-dag-num">2</div>
+          <div class="schema-dag-inhoud">
+            <h4>Dag 2 — Tawaf & Sa'i verrichten</h4>
+            <p>Vroeg in de ochtend (na Fajr) de Tawaf verrichten — rustiger en koeler. Daarna 2 rak'at bij Maqam Ibrahim en Zamzam drinken. Vervolgens Sa'i (7 keer Safa–Marwa). Tahallul (haar knippen). <strong>De Umrah is voltooid!</strong></p>
+          </div>
+        </div>
+        <div class="schema-dag">
+          <div class="schema-dag-num">3</div>
+          <div class="schema-dag-inhoud">
+            <h4>Dag 3 — Historische plaatsen Mekka</h4>
+            <p>Bezoek aan: Jabal an-Nour (Grot Hira), Jabal Thawr, Mina, Museum van de Twee Heilige Moskeeën. Avond: herhaling Tawaf (naafil) in de Haram.</p>
+          </div>
+        </div>
+        <div class="schema-dag">
+          <div class="schema-dag-num">4</div>
+          <div class="schema-dag-inhoud">
+            <h4>Dag 4 — Transfer naar Medina</h4>
+            <p>Bus of vlucht van Mekka naar Medina (~5 uur rijden of 1 uur vliegen). Inchecken hotel nabij Masjid an-Nabawi. Avondgebed in de Masjid an-Nabawi.</p>
+          </div>
+        </div>
+        <div class="schema-dag">
+          <div class="schema-dag-num">5</div>
+          <div class="schema-dag-inhoud">
+            <h4>Dag 5 — Masjid an-Nabawi & Rawdah</h4>
+            <p>Gebeden in de Masjid an-Nabawi. Bezoek Rawdah op afgesproken tijdstip (reserveer via Nusuk-app!). Salam op de Profeet ﷺ. Bezoek Jannat al-Baqi' begraafplaats.</p>
+          </div>
+        </div>
+        <div class="schema-dag">
+          <div class="schema-dag-num">6</div>
+          <div class="schema-dag-inhoud">
+            <h4>Dag 6 — Historische plaatsen Medina</h4>
+            <p>Bezoek aan: Masjid Quba (2 rak'at = beloning als Umrah), Masjid al-Qiblatain, Uhud-berg, dadelbomen-markt. Vrije tijd voor persoonlijk gebed en winkelen.</p>
+          </div>
+        </div>
+        <div class="schema-dag">
+          <div class="schema-dag-num">7</div>
+          <div class="schema-dag-inhoud">
+            <h4>Dag 7 — Terugreis</h4>
+            <p>Ochtendgebed in de Masjid an-Nabawi. Uitchecken hotel. Transfer naar luchthaven Medina of Jeddah. Thuisvlucht. <em>Moge Allah jouw Umrah accepteren — Ameen!</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KINDERENACTIVITEITEN -->
+    <div id="leden-kinderen" class="leden-paneel fade-in">
+      <p style="text-align:center; color:var(--grijs); margin-bottom:28px; font-size:0.97rem;">
+        <i class="fas fa-print" style="color:var(--goud); margin-right:6px"></i>
+        <strong>Print ze thuis uit en neem ze mee naar Mekka!</strong> Geef elk kind zijn eigen kleurplaat tijdens rustige momenten in het hotel.
+      </p>
+      <div class="kleurplaat-grid">
+        <div class="kleurplaat-item"><img src="../Kleurplaat/2.png" alt="Kleurplaat 1" loading="lazy"><a href="../Kleurplaat/2.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/3.png" alt="Kleurplaat 2" loading="lazy"><a href="../Kleurplaat/3.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/4.png" alt="Kleurplaat 3" loading="lazy"><a href="../Kleurplaat/4.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/5.png" alt="Kleurplaat 4" loading="lazy"><a href="../Kleurplaat/5.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/6.png" alt="Kleurplaat 5" loading="lazy"><a href="../Kleurplaat/6.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/7.png" alt="Kleurplaat 6" loading="lazy"><a href="../Kleurplaat/7.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/8.png" alt="Kleurplaat 7" loading="lazy"><a href="../Kleurplaat/8.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/9.png" alt="Kleurplaat 8" loading="lazy"><a href="../Kleurplaat/9.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/10.png" alt="Kleurplaat 9" loading="lazy"><a href="../Kleurplaat/10.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/11.png" alt="Kleurplaat 10" loading="lazy"><a href="../Kleurplaat/11.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/12.png" alt="Kleurplaat 11" loading="lazy"><a href="../Kleurplaat/12.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/13.png" alt="Kleurplaat 12" loading="lazy"><a href="../Kleurplaat/13.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/15.png" alt="Kleurplaat 13" loading="lazy"><a href="../Kleurplaat/15.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+        <div class="kleurplaat-item"><img src="../Kleurplaat/16.png" alt="Kleurplaat 14" loading="lazy"><a href="../Kleurplaat/16.png" download class="kleurplaat-download"><i class="fas fa-download"></i> Download</a></div>
+      </div>
+    </div>
+
+    <!-- WELKOMSTBERICHT -->
+    <div id="leden-welkomst" class="leden-paneel fade-in">
+      <div class="welkomst-kaart">
+        <div style="font-family:'Amiri',serif; font-size:2rem; color:var(--goud); margin-bottom:16px;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+        <h3>Welkom, medebroeder / medezuster!</h3>
+        <p>As-salāmu 'alaykum wa raḥmatullāhi wa barakātuh,</p>
+        <p>Wat bijzonder dat jij de stap hebt gezet om je voor te bereiden op de Umrah. Dit is geen gewone reis — dit is een antwoord op de oproep van Allah: <em>"En roep de mensen op voor de Hadj..."</em> (Koran 22:27).</p>
+        <p>In deze leden-ruimte vind je alles wat je nodig hebt: de du'a's die je kunt meenemen, een dagschema, en activiteiten voor de kinderen. Neem de tijd om alles door te lezen en voor te bereiden.</p>
+        <p>Ik bid dat Allah jouw Umrah accepteert, jouw zonden vergeeft en jou en jouw gezin terugbrengt als nieuwe mens. <strong>Ameen.</strong></p>
+        <p style="color:var(--goud); font-weight:700;">— Bunyamin Yildiz</p>
+        <div class="welkomst-video-wrapper">
+          <i class="fab fa-youtube"></i>
+          <p>Video-welkomstbericht van Bunyamin wordt hier geplaatst.<br><small>Bunyamin: voeg hier een YouTube-link in via het iframe-veld.</small></p>
+          <!-- Vervang de src hieronder met jouw YouTube-video-ID: -->
+          <!-- <iframe width="100%" height="280" src="https://www.youtube.com/embed/JOUW_VIDEO_ID" frameborder="0" allowfullscreen style="border-radius:10px;margin-top:10px"></iframe> -->
+        </div>
+      </div>
+    </div>
+    <!-- GIDSEN -->
+    <div id="leden-gidsen" class="leden-paneel fade-in">
+      <div style="max-width:680px; margin:0 auto;">
+        <div style="text-align:center; margin-bottom:32px;">
+          <span class="section-badge">Exclusief voor leden</span>
+          <h3 style="color:#fff; font-size:1.2rem; margin:10px 0 8px;">Jouw gratis Umrah-gidsen</h3>
+          <p style="color:rgba(255,255,255,0.55); font-size:0.9rem;">Geschreven door Bunyamin Yildiz — speciaal voor families die de Umrah willen verrichten.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+          <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,162,39,0.35); border-radius:14px; padding:28px; text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:12px;">📖</div>
+            <div style="display:inline-block; background:rgba(201,162,39,0.2); color:var(--goud); font-size:0.65rem; font-weight:700; padding:3px 10px; border-radius:20px; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;">E-book</div>
+            <h4 style="color:#fff; font-size:1rem; margin-bottom:8px; font-weight:700;">Umrah Gids</h4>
+            <p style="font-size:0.83rem; color:rgba(255,255,255,0.55); margin-bottom:20px;">De complete voorbereiding voor jouw Umrah-reis — stap voor stap uitgelegd.</p>
+            <a href="downloads/umrah-gids.pdf" download style="display:inline-flex; align-items:center; gap:8px; padding:11px 24px; border-radius:50px; background:var(--goud); color:#0d0d0d; font-weight:700; font-size:0.88rem;">
+              <i class="fas fa-download"></i> Download E-book
+            </a>
+          </div>
+          <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,162,39,0.35); border-radius:14px; padding:28px; text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:12px;">🧒📖</div>
+            <h4 style="color:#fff; font-size:1rem; margin-bottom:8px; font-weight:700;">Umrah Gids voor Kinderen</h4>
+            <p style="font-size:0.83rem; color:rgba(255,255,255,0.55); margin-bottom:20px;">Speciaal geschreven voor kinderen — de Umrah begrijpelijk en leuk uitgelegd.</p>
+            <a href="downloads/umrah-gids-kinderen.pdf" download style="display:inline-flex; align-items:center; gap:8px; padding:11px 24px; border-radius:50px; background:var(--goud); color:#0d0d0d; font-weight:700; font-size:0.88rem;">
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div><!-- einde ledenInhoud -->
+
+  </div>
+</section>
+
+<!-- ████████ GIDSEN KOPEN ████████ -->
+<section id="gidsen" style="background:#0d0d0d; padding:72px 24px;">
+  <div class="container">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Geschreven door Bunyamin</span>
+      <h2>Umrah <em>Gidsen</em></h2>
+      <div class="divider center"></div>
+      <p>Twee gidsen speciaal geschreven voor families. Leden met toegangscode downloaden gratis.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:720px; margin:0 auto;" class="fade-in">
+
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09); border-radius:14px; padding:32px; text-align:center; transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(201,162,39,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.09)'">
+        <div style="font-size:3rem; margin-bottom:14px;">📖</div>
+        <div style="display:inline-block; background:rgba(201,162,39,0.2); color:var(--goud); font-size:0.65rem; font-weight:700; padding:3px 10px; border-radius:20px; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px;">E-book</div>
+        <h3 style="color:#fff; font-size:1.05rem; font-weight:700; margin-bottom:8px;">Umrah Gids</h3>
+        <p style="font-size:0.84rem; color:rgba(255,255,255,0.55); margin-bottom:16px;">De complete voorbereiding voor jouw Umrah — stap voor stap, in het Nederlands.</p>
+        <div style="font-size:1.6rem; font-weight:900; color:var(--goud); margin-bottom:18px;">€ 7,50</div>
+        <a href="https://wa.me/31623104446?text=Ik%20wil%20de%20Umrah%20Gids%20bestellen" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:11px 26px; border-radius:50px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; font-weight:700; font-size:0.88rem; text-decoration:none;">
+          <i class="fab fa-whatsapp" style="color:#25d366"></i> Bestellen via WhatsApp
+        </a>
+        <p style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:10px;">Leden met code: gratis in de ledenruimte</p>
+      </div>
+
+      <div style="background:rgba(201,162,39,0.07); border:1px solid rgba(201,162,39,0.45); border-radius:14px; padding:32px; text-align:center; transition:all 0.2s; position:relative;">
+        <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--goud); color:#0d0d0d; font-size:0.65rem; font-weight:700; padding:4px 14px; border-radius:20px; letter-spacing:1px; text-transform:uppercase;">Speciaal voor kinderen</div>
+        <div style="font-size:3rem; margin-bottom:14px;">🧒📖</div>
+        <h3 style="color:#fff; font-size:1.05rem; font-weight:700; margin-bottom:8px;">Umrah Gids voor Kinderen</h3>
+        <p style="font-size:0.84rem; color:rgba(255,255,255,0.55); margin-bottom:16px;">De Umrah begrijpelijk uitgelegd voor kinderen — leuk, eenvoudig en leerzaam.</p>
+        <div style="font-size:1.6rem; font-weight:900; color:var(--goud); margin-bottom:18px;">€ 7,50</div>
+        <a href="https://wa.me/31623104446?text=Ik%20wil%20de%20Umrah%20Gids%20voor%20Kinderen%20bestellen" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:11px 26px; border-radius:50px; background:var(--goud); color:#0d0d0d; font-weight:700; font-size:0.88rem; text-decoration:none;">
+          <i class="fab fa-whatsapp"></i> Bestellen via WhatsApp
+        </a>
+        <p style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:10px;">Leden met code: gratis in de ledenruimte</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ████████ FAMILIES ████████ -->
+<section id="families">
+  <div class="container">
+
+    <!-- Login wall families (verborgen na login) -->
+    <div id="familiesLoginWall" class="leden-login-wall">
+      <div class="section-title center fade-in">
+        <span class="section-badge">Voor gezinnen</span>
+        <h2>Tips voor Families</h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="login-box" style="margin:0 auto">
+        <div class="slot-icoon">🔒</div>
+        <h3>Alleen voor leden</h3>
+        <p>Meld je gratis aan via de checklist-sectie om de familietips te lezen.</p>
+        <button class="login-knop" onclick="document.getElementById('checklist').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-list-check"></i> Naar de checklist &amp; aanmelden
+        </button>
+      </div>
+    </div>
+
+    <!-- Familietips (zichtbaar na login) -->
+    <div id="familiesInhoud" style="display:none">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Voor gezinnen</span>
+      <h2>Tips voor Families met Kinderen</h2>
+      <div class="divider center"></div>
+      <p>De Umrah met kinderen is mogelijk en bijzonder mooi — met de juiste voorbereiding.</p>
+    </div>
+    <div class="families-grid">
+      <div class="familie-kaart fade-in">
+        <div class="familie-icoon">🕐</div>
+        <h3>Plan op rustige tijden</h3>
+        <p>De Haram is 's nachts (na middernacht) en vroeg in de ochtend veel rustiger. Plan de Tawaf en Sa'i op deze tijden voor meer comfort met kinderen.</p>
+        <ul>
+          <li>Tawaf na Fajr (vroeg ochtendgebed)</li>
+          <li>Vermijd drukke tijden na Dhuhr</li>
+          <li>Nacht-Tawaf is rustiger en koeler</li>
+        </ul>
+      </div>
+      <div class="familie-kaart fade-in">
+        <div class="familie-icoon">🎒</div>
+        <h3>Slimme Bagage voor Kinderen</h3>
+        <p>Kinderen hebben ander reismateriaal nodig. Neem het essentiële mee zonder te veel te pakken.</p>
+        <ul>
+          <li>Eigen kleine rugzak per kind (voelt speciaal)</li>
+          <li>Snacks voor lange wachttijden</li>
+          <li>Polsbandje met naam en ouder-nummer</li>
+          <li>Vertrouwde knuffel voor rust</li>
+        </ul>
+      </div>
+      <div class="familie-kaart fade-in">
+        <div class="familie-icoon">📿</div>
+        <h3>Kinderen betrekken bij Rituelen</h3>
+        <p>Maak het zinvol voor de kinderen. Leg op hun niveau uit wat elk ritueel betekent.</p>
+        <ul>
+          <li>Vertel het verhaal van Hajar bij de Sa'i</li>
+          <li>Laat ze meerecitieren: "Bismillah"</li>
+          <li>Zamzam-water samen drinken</li>
+          <li>Samen du'a-wensen opschrijven</li>
+        </ul>
+      </div>
+      <div class="familie-kaart fade-in">
+        <div class="familie-icoon">🏥</div>
+        <h3>Gezondheid & Veiligheid</h3>
+        <p>Saudi-Arabië kan warm zijn. Zorg goed voor de gezondheid van je kinderen tijdens de reis.</p>
+        <ul>
+          <li>Veel water drinken (minstens 3L/dag)</li>
+          <li>Zonnebrandcrème voor kinderen</li>
+          <li>Medicijnen voor eventuele koorts</li>
+          <li>Nooit alleen laten in de menigte</li>
+        </ul>
+      </div>
+      <div class="familie-kaart fade-in">
+        <div class="familie-icoon">🌙</div>
+        <h3>Rituelen Uitleggen</h3>
+        <p>Bereid kinderen thuis al voor. Een kind dat begrijpt wat er gaat gebeuren, is rustiger en geniet meer.</p>
+        <ul>
+          <li>Boekjes over de Ka'bah lezen</li>
+          <li>Talbiyah oefenen voor vertrek</li>
+          <li>Kaarten of tekeningen maken</li>
+          <li>Aile Umresi activiteitenpakket gebruiken</li>
+        </ul>
+      </div>
+      <div class="familie-kaart fade-in">
+        <div class="familie-icoon">❤️</div>
+        <h3>Tempo Aanpassen</h3>
+        <p>Reizen met kinderen vraagt meer tijd. Plan flexibel en verwacht niet alles op één dag te doen.</p>
+        <ul>
+          <li>Rustdagen inplannen</li>
+          <li>Korte uitjes naar het hotel voor rust</li>
+          <li>Geen stress over 'bijblijven'</li>
+          <li>Elk kind heeft zijn eigen tempo</li>
+        </ul>
+      </div>
+    </div>
+    </div><!-- einde familiesInhoud -->
+  </div>
+</section>
+
+<!-- ████████ FAQ ████████ -->
+<section id="faq">
+  <div class="container">
+
+    <!-- Login wall FAQ -->
+    <div id="faqLoginWall" class="leden-login-wall">
+      <div class="section-title center fade-in">
+        <span class="section-badge">Hulp nodig?</span>
+        <h2>Veelgestelde Vragen</h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="login-box" style="margin:0 auto">
+        <div class="slot-icoon">🔒</div>
+        <h3>Alleen voor leden</h3>
+        <p>Meld je gratis aan via de checklist om de veelgestelde vragen te lezen.</p>
+        <button class="login-knop" onclick="document.getElementById('checklist').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-list-check"></i> Naar de checklist &amp; aanmelden
+        </button>
+      </div>
+    </div>
+
+    <!-- FAQ inhoud (zichtbaar na login) -->
+    <div id="faqInhoud" style="display:none">
+    <div class="section-title center fade-in">
+      <span class="section-badge">Hulp nodig?</span>
+      <h2>Veelgestelde Vragen</h2>
+      <div class="divider center"></div>
+      <p>Heb je een vraag die hier niet bij staat? Neem dan gerust contact op!</p>
+    </div>
+    <div class="faq-lijst fade-in">
+
+      <div class="faq-item">
+        <div class="faq-vraag" onclick="toggleFaq(this)">
+          Wat heb ik nodig om Umrah te gaan doen?
+          <div class="faq-icoontje"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-antwoord">
+          <p>Je hebt een geldig paspoort (minimaal 6 maanden geldig), een Umrah-visum (aangevraagd via de officiële Nusuk-app of via een erkende reisorganisatie), en een geldig vaccinatiebewijs voor Meningitis ACYW135. Daarnaast is het belangrijk om je spiritueel voor te bereiden: de stappen van de Umrah leren, du'a's oefenen en je niyyah (voornemen) zuiver te stellen.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-vraag" onclick="toggleFaq(this)">
+          Kunnen kinderen mee op Umrah?
+          <div class="faq-icoontje"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-antwoord">
+          <p>Ja, kinderen zijn van harte welkom op de Umrah. De Umrah is niet verplicht voor kinderen die de puberteit nog niet bereikt hebben, maar het is een prachtige ervaring voor het gezin. Met goede voorbereiding en aanpassing van het schema kan de Umrah met kinderen heel goed verlopen. Wij van Aile Umresi zijn gespecialiseerd in familiegroepen en helpen je hierbij.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-vraag" onclick="toggleFaq(this)">
+          Wanneer is de beste tijd om Umrah te doen?
+          <div class="faq-icoontje"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-antwoord">
+          <p>De Umrah kan het gehele jaar worden verricht, behalve tijdens de Hadj-periode (van de 8e tot de 13e Dhul Hijjah). Ramadan is de meest beloningsrijke tijd voor Umrah — de Profeet ﷺ zei dat Umrah in Ramadan gelijkstaat aan een Hadj. Voor families met kinderen zijn de schoolvakanties (zomervakantie, herfstvakantie, kerstvakantie) vaak praktischer, maar ook drukker en duurder.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-vraag" onclick="toggleFaq(this)">
+          Hoe lang duurt een Umrah-reis gemiddeld?
+          <div class="faq-icoontje"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-antwoord">
+          <p>Een gemiddelde Umrah-reis duurt tussen de 7 en 14 dagen. Dit omvat doorgaans enkele dagen in Mekka en enkele dagen in Medina. Voor families met kinderen raden wij een reis van minimaal 10 dagen aan, zodat er voldoende tijd is voor rust en voor het volledig beleven van de ervaring zonder haast.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-vraag" onclick="toggleFaq(this)">
+          Wat mag ik niet doen tijdens de Ihraam?
+          <div class="faq-icoontje"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-antwoord">
+          <p>Tijdens de Ihraam (de staat van heiligheid) zijn de volgende dingen verboden: het gebruik van parfum of geurige producten, het scheren of knippen van haar of nagels, seksueel contact, jagen, het dragen van naaigoed voor mannen (zoals normale kleding), en het bedekken van het gezicht voor vrouwen in de aanwezigheid van niet-mahram mannen. Het is ook verboden om je kwaad te maken of ruzie te maken.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-vraag" onclick="toggleFaq(this)">
+          Hoe kan ik mij aanmelden voor een reis met Aile Umresi?
+          <div class="faq-icoontje"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-antwoord">
+          <p>Je kunt contact met ons opnemen via WhatsApp, e-mail of telefoon. We bespreken samen de mogelijkheden, jouw gezinssituatie en een geschikte reisperiode. Vervolgens zorgen we voor de nodige documentatie en begeleiding. Gebruik het contactformulier hieronder of stuur direct een bericht!</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-vraag" onclick="toggleFaq(this)">
+          Hoe leer ik de stappen van de Umrah?
+          <div class="faq-icoontje"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-antwoord">
+          <p>Op deze website vind je een complete uitleg van de 7 stappen van de Umrah. Gebruik de checklist om je goed voor te bereiden en meld je aan voor exclusieve du'a-kaarten en het reisschema. Heb je vragen? Neem gerust contact op via het contactformulier of WhatsApp.</p>
+        </div>
+      </div>
+
+    </div>
+    </div><!-- einde faqInhoud -->
+  </div>
+</section>
+
+<!-- ████████ CONTACT ████████ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title fade-in">
+      <span class="section-badge">Kom in contact</span>
+      <h2>Contact opnemen</h2>
+      <div class="divider"></div>
+      <p>Heb je vragen of wil je meer weten over onze Umrah-reizen? Wij staan altijd voor je klaar.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>Aile Umresi</h3>
+        <p>Wij begeleiden families met liefde en kennis tijdens de heilige Umrah. Neem gerust contact op voor meer informatie of een vrijblijvend gesprek.</p>
+        <div class="contact-kanalen">
+          <a href="https://wa.me/31623104446" class="contact-kanaal" target="_blank">
+            <div class="kanaal-icoon wa"><i class="fab fa-whatsapp"></i></div>
+            <div class="kanaal-tekst">
+              <div class="label">WhatsApp</div>
+              <div class="waarde">Stuur ons een bericht</div>
+            </div>
+          </a>
+          <a href="mailto:by11711@gmail.com" class="contact-kanaal">
+            <div class="kanaal-icoon mail"><i class="fas fa-envelope"></i></div>
+            <div class="kanaal-tekst">
+              <div class="label">E-mail</div>
+              <div class="waarde">by11711@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+31623104446" class="contact-kanaal">
+            <div class="kanaal-icoon tel"><i class="fas fa-phone"></i></div>
+            <div class="kanaal-tekst">
+              <div class="label">Telefoon</div>
+              <div class="waarde">06 23 10 44 46</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form fade-in">
+        <h3>Stuur ons een bericht</h3>
+        <div id="formContainer">
+          <div class="form-rij">
+            <div class="form-groep">
+              <label>Voornaam *</label>
+              <input type="text" id="voornaam" placeholder="Jouw voornaam">
+            </div>
+            <div class="form-groep">
+              <label>Achternaam *</label>
+              <input type="text" id="achternaam" placeholder="Jouw achternaam">
+            </div>
+          </div>
+          <div class="form-groep">
+            <label>E-mailadres *</label>
+            <input type="email" id="email" placeholder="jouw@email.nl">
+          </div>
+          <div class="form-groep">
+            <label>Telefoon / WhatsApp</label>
+            <input type="tel" id="telefoon" placeholder="+31 6 ...">
+          </div>
+          <div class="form-groep">
+            <label>Onderwerp</label>
+            <select id="onderwerp">
+              <option value="">Selecteer onderwerp...</option>
+              <option value="groepsreis">Informatie over groepsreis</option>
+              <option value="voorbereiding">Voorbereiding / vragen</option>
+              <option value="begeleiding">Begeleiding aanvragen</option>
+              <option value="anders">Anders</option>
+            </select>
+          </div>
+          <div class="form-groep">
+            <label>Jouw bericht *</label>
+            <textarea id="bericht" placeholder="Vertel ons over jouw situatie, gezin en vragen..."></textarea>
+          </div>
+          <button class="form-verzenden" onclick="verzendFormulier()">
+            <i class="fas fa-paper-plane"></i> Verstuur Bericht
+          </button>
+        </div>
+        <div class="form-succes" id="formSucces">
+          <i class="fas fa-circle-check" style="color:var(--groen)"></i>
+          Jazakallah khair! Jouw bericht is verzonden.<br>
+          <span style="font-size:0.9rem; font-weight:400; color:var(--grijs);">Wij nemen binnen 24 uur contact met je op.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████████ FOOTER ████████ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-merk">
+        <div class="logo-tekst">🕋 Aile Umresi</div>
+        <div class="logo-sub">Umrah voor Families</div>
+        <p>Wij begeleiden gezinnen met kinderen tijdens de heilige Umrah. Met kennis, ervaring en een warm hart voor elke pelgrim.</p>
+        <div class="arabic-footer">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</div>
+      </div>
+      <div class="footer-kolom">
+        <h4>Navigatie</h4>
+        <a href="#wat-is-umrah">Wat is Umrah?</a>
+        <a href="#over-bunyamin">Over Bunyamin</a>
+        <a href="#stappen">Stappen van de Umrah</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#ervaringen">Ervaringen</a>
+        <a href="#faq">Veelgestelde Vragen</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.islamiccoach.nl" target="_blank" style="color:var(--goud)!important"><i class="fas fa-external-link-alt" style="margin-right:5px"></i>IslamicCoach.nl</a>
+      </div>
+      <div class="footer-kolom">
+        <h4>Contact</h4>
+        <a href="mailto:by11711@gmail.com"><i class="fas fa-envelope" style="margin-right:6px;color:var(--goud)"></i>by11711@gmail.com</a>
+        <a href="https://wa.me/31623104446" target="_blank"><i class="fab fa-whatsapp" style="margin-right:6px;color:#25d366"></i>WhatsApp</a>
+        <a href="tel:+31623104446"><i class="fas fa-phone" style="margin-right:6px;color:var(--goud)"></i>06 23 10 44 46</a>
+      </div>
+    </div>
+    <hr class="footer-lijn">
+    <div class="footer-bodem">
+      <span class="copy">© 2026 Aile Umresi · Alle rechten voorbehouden</span>
+      <span class="made">Gebouwd met ❤️ voor pelgrims</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floater -->
+<a href="https://wa.me/31623104446" class="wa-floater" target="_blank" title="WhatsApp ons">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<div class="wa-tooltip">Stuur ons een WhatsApp!</div>
+
+<!-- ████████ JAVASCRIPT ████████ -->
+<script>
+  // ── Hamburger menu ──
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ── Checklist tabs ──
+  function toonCategorie(id) {
+    document.querySelectorAll('.checklist-categorie').forEach(el => el.classList.remove('actief'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('actief'));
+    document.getElementById(id).classList.add('actief');
+    event.target.classList.add('actief');
+  }
+
+  // ── Checklist aanvinken ──
+  const STORAGE_KEY = 'aile_umresi_checklist';
+  function laadChecklist() {
+    const opgeslagen = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    document.querySelectorAll('.checklist-item').forEach((item, i) => {
+      if (opgeslagen.includes(i)) item.classList.add('aangevinkt');
+    });
+    updateVoortgang();
+  }
+  function slaChecklistOp() {
+    const aangevinkt = [];
+    document.querySelectorAll('.checklist-item').forEach((item, i) => {
+      if (item.classList.contains('aangevinkt')) aangevinkt.push(i);
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(aangevinkt));
+  }
+  function vinkAan(item) {
+    item.classList.toggle('aangevinkt');
+    slaChecklistOp();
+    updateVoortgang();
+  }
+  function updateVoortgang() {
+    const alle = document.querySelectorAll('.checklist-item').length;
+    const klaar = document.querySelectorAll('.checklist-item.aangevinkt').length;
+    const pct = alle > 0 ? Math.round((klaar / alle) * 100) : 0;
+    document.getElementById('voortgangBalk').style.width = pct + '%';
+    document.getElementById('voortgangGetal').innerHTML = klaar + ' <span>/ ' + alle + ' klaar</span>';
+  }
+  function resetChecklist() {
+    if (!confirm('Weet je zeker dat je alle vinkjes wilt wissen?')) return;
+    document.querySelectorAll('.checklist-item').forEach(item => item.classList.remove('aangevinkt'));
+    localStorage.removeItem(STORAGE_KEY);
+    updateVoortgang();
+  }
+
+  // ── FAQ accordion ──
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // ── Contactformulier ──
+  function verzendFormulier() {
+    const voornaam = document.getElementById('voornaam').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const bericht = document.getElementById('bericht').value.trim();
+    if (!voornaam || !email || !bericht) {
+      alert('Vul alsjeblieft de verplichte velden in (naam, e-mail en bericht).');
+      return;
+    }
+    const onderwerp = document.getElementById('onderwerp').value;
+    const achternaam = document.getElementById('achternaam').value.trim();
+    const telefoon = document.getElementById('telefoon').value.trim();
+    const mailbody = `Naam: ${voornaam} ${achternaam}\nE-mail: ${email}\nTelefoon: ${telefoon}\nOnderwerp: ${onderwerp}\n\nBericht:\n${bericht}`;
+    window.location.href = `mailto:by11711@gmail.com?subject=Contactformulier Aile Umresi – ${onderwerp || 'Vraag'}&body=${encodeURIComponent(mailbody)}`;
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('formSucces').style.display = 'block';
+  }
+
+  // ── Fade-in animaties ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('zichtbaar');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Login / Registratie systeem (3 niveaus) ──
+  const USER_KEY = 'aile_umresi_gebruiker';
+  const CHECKLIST_CODE = 'AILEUMRE2025';
+
+  function laadGebruiker() {
+    const gebruiker = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+    if (gebruiker) {
+      toonNiveau2(gebruiker);
+      if (gebruiker.checklistToegang) {
+        toonNiveau3();
+      } else {
+        toonLoginPaneel('wacht');
+      }
+    }
+  }
+
+  function toonLoginPaneel(paneel) {
+    document.querySelectorAll('.login-paneel').forEach(p => p.classList.remove('actief'));
+    document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('actief'));
+    const el = document.getElementById('paneel-' + paneel);
+    if (el) el.classList.add('actief');
+    if (paneel === 'registreer') {
+      const tabs = document.querySelectorAll('.login-tab');
+      if (tabs[0]) tabs[0].classList.add('actief');
+    } else if (paneel === 'login') {
+      const tabs = document.querySelectorAll('.login-tab');
+      if (tabs[1]) tabs[1].classList.add('actief');
+    }
+  }
+
+  function registreren() {
+    const naam = document.getElementById('reg-naam').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const situatie = document.getElementById('reg-situatie').value;
+    const foutEl = document.getElementById('reg-fout');
+    foutEl.style.display = 'none';
+
+    if (!naam) { foutEl.textContent = 'Vul jouw naam in.'; foutEl.style.display = 'block'; return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      foutEl.textContent = 'Vul een geldig e-mailadres in.'; foutEl.style.display = 'block'; return;
+    }
+
+    const gebruiker = { naam, email, situatie, datum: new Date().toISOString(), checklistToegang: false };
+    localStorage.setItem(USER_KEY, JSON.stringify(gebruiker));
+
+    document.getElementById('aanmeldNaam') && (document.getElementById('aanmeldNaam').value = naam);
+    document.getElementById('aanmeldEmail') && (document.getElementById('aanmeldEmail').value = email);
+
+    if (FORMSPREE_ID !== 'JOUW_FORMSPREE_ID') {
+      fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ naam, email, situatie, _subject: `Nieuw account Aile Umresi – ${naam}` })
+      }).catch(() => {});
+    }
+
+    toonNiveau2(gebruiker);
+    toonLoginPaneel('wacht');
+  }
+
+  function inloggen() {
+    const email = document.getElementById('login-email').value.trim();
+    const foutEl = document.getElementById('login-fout');
+    foutEl.style.display = 'none';
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      foutEl.textContent = 'Vul een geldig e-mailadres in.'; foutEl.style.display = 'block'; return;
+    }
+
+    const opgeslagen = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+    if (opgeslagen && opgeslagen.email.toLowerCase() === email.toLowerCase()) {
+      toonNiveau2(opgeslagen);
+      if (opgeslagen.checklistToegang) {
+        toonNiveau3();
+      } else {
+        toonLoginPaneel('wacht');
+      }
+    } else {
+      foutEl.textContent = 'Dit e-mailadres is niet gevonden. Maak eerst een account aan.';
+      foutEl.style.display = 'block';
+    }
+  }
+
+  function toonNiveau2(gebruiker) {
+    const ledenLoginWall = document.getElementById('ledenLoginWall');
+    if (ledenLoginWall) ledenLoginWall.style.display = 'none';
+    const ledenInhoud = document.getElementById('ledenInhoud');
+    if (ledenInhoud) ledenInhoud.style.display = 'block';
+    const familiesLoginWall = document.getElementById('familiesLoginWall');
+    if (familiesLoginWall) familiesLoginWall.style.display = 'none';
+    const familiesInhoud = document.getElementById('familiesInhoud');
+    if (familiesInhoud) familiesInhoud.style.display = 'block';
+    const faqLoginWall = document.getElementById('faqLoginWall');
+    if (faqLoginWall) faqLoginWall.style.display = 'none';
+    const faqInhoud = document.getElementById('faqInhoud');
+    if (faqInhoud) faqInhoud.style.display = 'block';
+    const initials = gebruiker.naam.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+    document.getElementById('navAvatar').textContent = initials;
+    document.getElementById('navNaam').textContent = gebruiker.naam;
+    document.getElementById('navGebruiker').style.display = 'flex';
+  }
+
+  function toonNiveau3() {
+    const loginMuur = document.getElementById('loginMuur');
+    if (loginMuur) loginMuur.classList.add('verborgen');
+  }
+
+  function controleerChecklistCode() {
+    const ingevoerd = (document.getElementById('checklist-code').value || '').trim().toUpperCase();
+    const foutEl = document.getElementById('code-fout');
+    foutEl.style.display = 'none';
+    if (ingevoerd === CHECKLIST_CODE) {
+      const gebruiker = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+      if (gebruiker) {
+        gebruiker.checklistToegang = true;
+        localStorage.setItem(USER_KEY, JSON.stringify(gebruiker));
+      }
+      toonNiveau3();
+    } else {
+      foutEl.textContent = 'Onjuiste code. Neem contact op met Bunyamin.';
+      foutEl.style.display = 'block';
+    }
+  }
+
+  function uitloggen() {
+    localStorage.removeItem(USER_KEY);
+    const loginMuur = document.getElementById('loginMuur');
+    if (loginMuur) loginMuur.classList.remove('verborgen');
+    const ledenLoginWall = document.getElementById('ledenLoginWall');
+    if (ledenLoginWall) ledenLoginWall.style.display = '';
+    const ledenInhoud = document.getElementById('ledenInhoud');
+    if (ledenInhoud) ledenInhoud.style.display = 'none';
+    const familiesLoginWall = document.getElementById('familiesLoginWall');
+    if (familiesLoginWall) familiesLoginWall.style.display = '';
+    const familiesInhoud = document.getElementById('familiesInhoud');
+    if (familiesInhoud) familiesInhoud.style.display = 'none';
+    const faqLoginWall = document.getElementById('faqLoginWall');
+    if (faqLoginWall) faqLoginWall.style.display = '';
+    const faqInhoud = document.getElementById('faqInhoud');
+    if (faqInhoud) faqInhoud.style.display = 'none';
+    document.getElementById('navGebruiker').style.display = 'none';
+  }
+
+  function toonLedenPaneel(id) {
+    document.querySelectorAll('.leden-paneel').forEach(p => p.classList.remove('actief'));
+    document.querySelectorAll('.leden-tab-btn').forEach(t => t.classList.remove('actief'));
+    const paneel = document.getElementById('leden-' + id);
+    if (paneel) paneel.classList.add('actief');
+    if (event && event.target) event.target.classList.add('actief');
+  }
+
+  // ── Aanmeldformulier (Formspree) ──
+  // STAP: Vervang 'JOUW_FORMSPREE_ID' hieronder met jouw Formspree form-ID (zie README)
+  const FORMSPREE_ID = 'JOUW_FORMSPREE_ID';
+
+  async function aanmelden() {
+    const naam = document.getElementById('aanmeldNaam').value.trim();
+    const email = document.getElementById('aanmeldEmail').value.trim();
+    const situatie = document.getElementById('aanmeldSituatie').value;
+    const foutEl = document.getElementById('aanmeldFout');
+    const knop = document.getElementById('aanmeldKnop');
+
+    foutEl.style.display = 'none';
+
+    if (!naam || !email) {
+      foutEl.textContent = 'Vul alsjeblieft je naam en e-mailadres in.';
+      foutEl.style.display = 'block';
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      foutEl.textContent = 'Vul een geldig e-mailadres in.';
+      foutEl.style.display = 'block';
+      return;
+    }
+
+    knop.disabled = true;
+    knop.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Aanmelden...';
+
+    // Als Formspree nog niet ingesteld is, toon direct succes (demo-modus)
+    if (FORMSPREE_ID === 'JOUW_FORMSPREE_ID') {
+      setTimeout(() => {
+        document.getElementById('aanmeldForm').style.display = 'none';
+        document.getElementById('aanmeldSucces').style.display = 'block';
+      }, 800);
+      return;
+    }
+
+    try {
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ naam, email, situatie, _subject: `Nieuwe aanmelding Aile Umresi – ${naam}` })
+      });
+      if (response.ok) {
+        document.getElementById('aanmeldForm').style.display = 'none';
+        document.getElementById('aanmeldSucces').style.display = 'block';
+      } else {
+        throw new Error('Server error');
+      }
+    } catch {
+      foutEl.textContent = 'Er ging iets mis. Stuur ons een e-mail op by11711@gmail.com.';
+      foutEl.style.display = 'block';
+      knop.disabled = false;
+      knop.innerHTML = '<i class="fas fa-paper-plane"></i> Aanmelden';
+    }
+  }
+
+  // ── Init ──
+  laadChecklist();
+  laadGebruiker();
+</script>
+</body>
+</html>
